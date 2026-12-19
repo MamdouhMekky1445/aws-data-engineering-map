@@ -1,7 +1,8 @@
 import categoriesJson from '../../data/categories.json';
 import servicesJson from '../../data/services.json';
+import quizzesJson from '../../data/quizzes.json';
 import devFixtures from '../../data/dev-fixtures.json';
-import type { Category, Service } from '../types';
+import type { Category, QuizBank, Service } from '../types';
 
 type ServicePatch = Partial<Omit<Service, 'id' | 'category' | 'name'>>;
 
@@ -33,4 +34,18 @@ export function servicesIn(categoryId: string, list: Service[] = services): Serv
 /** Progress is derived from the services' status, never stored. */
 export function progress(list: Service[]): { published: number; total: number } {
   return { published: list.filter((s) => s.status === 'published').length, total: list.length };
+}
+
+const baseQuizzes = quizzesJson as unknown as QuizBank;
+
+// Dev builds add sample questions (same rule as the service fixtures above).
+export const quizzes: QuizBank = import.meta.env.DEV
+  ? mergeQuizzes(baseQuizzes, devFixtures.quizzes as unknown as QuizBank)
+  : baseQuizzes;
+
+export function mergeQuizzes(base: QuizBank, extra: QuizBank): QuizBank {
+  const out: QuizBank = { ...base };
+  for (const [region, list] of Object.entries(extra))
+    out[region] = [...(out[region] ?? []), ...list];
+  return out;
 }

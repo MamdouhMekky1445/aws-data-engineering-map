@@ -97,5 +97,142 @@
         }
       }
     }
+  },
+  "quizzes": {
+    "storage": [
+      {
+        "id": "s3-intelligent-tiering",
+        "serviceId": "s3",
+        "difficulty": "easy",
+        "status": "live",
+        "question": {
+          "en": "Which S3 storage class moves objects between access tiers automatically, based on how often they are used?",
+          "es": "¿Qué clase de almacenamiento de S3 mueve objetos entre niveles de acceso automáticamente, según la frecuencia de uso?",
+          "ar": "أي فئة تخزين في S3 تنقل الكائنات بين مستويات الوصول تلقائيًا حسب مدى استخدامها؟"
+        },
+        "options": {
+          "en": [
+            "S3 Standard-Infrequent Access",
+            "S3 Intelligent-Tiering",
+            "S3 Glacier Flexible Retrieval",
+            "S3 One Zone-Infrequent Access"
+          ],
+          "es": [
+            "S3 Standard-Infrequent Access",
+            "S3 Intelligent-Tiering",
+            "S3 Glacier Flexible Retrieval",
+            "S3 One Zone-Infrequent Access"
+          ],
+          "ar": [
+            "S3 Standard-Infrequent Access",
+            "S3 Intelligent-Tiering",
+            "S3 Glacier Flexible Retrieval",
+            "S3 One Zone-Infrequent Access"
+          ]
+        },
+        "answerIndex": 1,
+        "explanation": {
+          "en": "S3 Intelligent-Tiering watches access patterns and moves each object to the cheapest suitable tier, with no retrieval fees.",
+          "es": "S3 Intelligent-Tiering observa los patrones de acceso y mueve cada objeto al nivel adecuado más barato, sin cargos por recuperación.",
+          "ar": "تراقب S3 Intelligent-Tiering أنماط الوصول وتنقل كل كائن إلى أرخص مستوى مناسب، دون رسوم استرجاع."
+        }
+      },
+      {
+        "id": "s3-encryption-kms",
+        "serviceId": "s3",
+        "difficulty": "medium",
+        "status": "live",
+        "question": {
+          "en": "You need S3 encryption where keys are managed in AWS and every key use is logged in CloudTrail. Which option fits?",
+          "es": "Necesitas cifrado en S3 con claves gestionadas en AWS y cada uso de clave registrado en CloudTrail. ¿Qué opción encaja?",
+          "ar": "تحتاج إلى تشفير في S3 بمفاتيح تُدار داخل AWS مع تسجيل كل استخدام للمفتاح في CloudTrail. أي خيار يناسب؟"
+        },
+        "options": {
+          "en": ["SSE-S3", "SSE-KMS", "SSE-C", "Client-side encryption only"],
+          "es": ["SSE-S3", "SSE-KMS", "SSE-C", "Solo cifrado del lado del cliente"],
+          "ar": ["SSE-S3", "SSE-KMS", "SSE-C", "تشفير من جهة العميل فقط"]
+        },
+        "answerIndex": 1,
+        "explanation": {
+          "en": "SSE-KMS uses AWS KMS keys, so you control key policies and every use of the key appears in CloudTrail.",
+          "es": "SSE-KMS usa claves de AWS KMS: controlas las políticas de la clave y cada uso aparece en CloudTrail.",
+          "ar": "يستخدم SSE-KMS مفاتيح AWS KMS، فتتحكم في سياسات المفتاح ويظهر كل استخدام له في CloudTrail."
+        }
+      },
+      {
+        "id": "ebs-one-az",
+        "serviceId": "ebs",
+        "difficulty": "easy",
+        "status": "live",
+        "question": {
+          "en": "An Amazon EBS volume lives in how many Availability Zones?",
+          "es": "¿En cuántas zonas de disponibilidad vive un volumen de Amazon EBS?",
+          "ar": "في كم منطقة توفر يعيش قرص Amazon EBS؟"
+        },
+        "options": {
+          "en": ["One", "Two", "Three", "All zones in the Region"],
+          "es": ["Una", "Dos", "Tres", "Todas las zonas de la región"],
+          "ar": ["منطقة واحدة", "منطقتان", "ثلاث مناطق", "كل مناطق الإقليم"]
+        },
+        "answerIndex": 0,
+        "explanation": {
+          "en": "A volume is tied to one Availability Zone. To move it, take a snapshot and create a new volume elsewhere.",
+          "es": "Un volumen está ligado a una zona de disponibilidad. Para moverlo, crea un snapshot y un nuevo volumen en otro lugar.",
+          "ar": "يرتبط القرص بمنطقة توفر واحدة. لنقله، خذ لقطة وأنشئ قرصًا جديدًا في مكان آخر."
+        },
+        "flashcard": {
+          "front": {
+            "en": "EBS volume: how many AZs?",
+            "es": "Volumen EBS: ¿cuántas AZ?",
+            "ar": "قرص EBS: كم منطقة توفر؟"
+          },
+          "back": {
+            "en": "One. Move it with a snapshot.",
+            "es": "Una. Muévelo con un snapshot.",
+            "ar": "منطقة واحدة. انقله عبر لقطة."
+          }
+        }
+      },
+      {
+        "id": "s3-draft-example",
+        "serviceId": "s3",
+        "difficulty": "hard",
+        "status": "draft",
+        "question": {
+          "en": "DRAFT: never shown on the site",
+          "es": "BORRADOR",
+          "ar": "مسودة"
+        },
+        "options": {
+          "en": ["a", "b", "c", "d"]
+        },
+        "answerIndex": 0,
+        "explanation": {
+          "en": "draft",
+          "es": "draft",
+          "ar": "draft"
+        }
+      },
+      {
+        "id": "s3-tables-locked-example",
+        "serviceId": "s3-tables",
+        "difficulty": "easy",
+        "status": "live",
+        "question": {
+          "en": "LOCKED SERVICE: hidden until S3 Tables is published",
+          "es": "OCULTA",
+          "ar": "مخفية"
+        },
+        "options": {
+          "en": ["a", "b", "c", "d"]
+        },
+        "answerIndex": 0,
+        "explanation": {
+          "en": "locked",
+          "es": "locked",
+          "ar": "locked"
+        }
+      }
+    ]
   }
 }

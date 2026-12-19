@@ -1,7 +1,9 @@
-import { useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Category, Service } from '../../types';
 import { useI18n } from '../../i18n';
-import { progress } from '../../lib/data';
+import { progress, quizzes } from '../../lib/data';
+import { availableQuestions } from '../../lib/quiz';
+import { LockIcon } from '../icons';
 import { ProgressBar } from '../ProgressBar';
 import { ServiceCard } from '../card/ServiceCard';
 import { MobileTrail } from './MobileTrail';
@@ -9,6 +11,9 @@ import { RegionMap } from './RegionMap';
 import { EmptyRegionPanel } from './EmptyRegionPanel';
 
 /** One stacked section of the page: header, island map and the card panel. */
+// Lazy: the quiz code is only downloaded when someone opens a quiz.
+const QuizDialog = lazy(() => import('../../features/quiz/QuizDialog'));
+
 export function RegionSection({
   category,
   services,
@@ -25,6 +30,20 @@ export function RegionSection({
   const selected = services.find((s) => s.id === selectedId && s.status === 'published');
   const { published, total } = progress(services);
   const title = pick(category.title);
+  const [quizOpen, setQuizOpen] = useState(false);
+  const testButton = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  // After the quiz closes, give keyboard users their place back. This must run
+  // once the dialog is gone: while a modal is open the rest of the page is inert.
+  useEffect(() => {
+    if (wasOpen.current && !quizOpen) testButton.current?.focus();
+    wasOpen.current = quizOpen;
+  }, [quizOpen]);
+  const questions = useMemo(
+    () => availableQuestions(category.id, quizzes, services),
+    [category.id, services],
+  );
+  const number = String(category.order).padStart(2, '0');
 
   return (
     <section
@@ -41,7 +60,7 @@ export function RegionSection({
             color: 'color-mix(in srgb, var(--region) 70%, black)',
           }}
         >
-          {String(category.order).padStart(2, '0')}
+          {number}
         </div>
         <div className="min-w-0 flex-[999_1_360px]">
           <h2 id={`${category.id}-title`} className="font-display text-[32px] font-bold">
@@ -55,6 +74,39 @@ export function RegionSection({
           color="var(--region)"
           label={t.progressLabel(published, total)}
         />
+        {questions.length > 0 ? (
+          <button
+            type="button"
+            ref={testButton}
+            onClick={() => setQuizOpen(true)}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-ink px-[18px] text-sm font-semibold text-white hover:bg-[#1c2c45]"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 11l3 3 8-8" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+            </svg>
+            {t.test}
+          </button>
+        ) : (
+          <button
+            type="button"
+            aria-disabled="true"
+            className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-xl border border-dashed border-[#C9D6E3] bg-[#EEF1F5] px-4 text-sm font-semibold text-[#5A6780]"
+          >
+            <LockIcon size={15} />
+            {t.quizLocked}
+          </button>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-5">
@@ -91,6 +143,16 @@ export function RegionSection({
           )}
         </aside>
       </div>
+      {quizOpen && (
+        <Suspense fallback={null}>
+          <QuizDialog
+            regionTitle={title}
+            regionNumber={number}
+            questions={questions}
+            onClose={() => setQuizOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -210,3 +210,53 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _Responsive "show/hide" pairs:_ `md:hidden` (phones only) and `hidden md:flex` (wide screens only) let one component draw two layouts.
 
 **Check it yourself.** Make the window narrow (or press F12 → phone icon). Scroll down: the slim bar stays. Tap ☰, pick "Analytics": the menu closes and the page jumps there. Switch to ES and look at an empty region's LinkedIn button. `npm test` → 38 passed.
+
+## Stage 5: "Test yourself" quizzes and flashcards
+
+**What we built.** Every region has a **Test yourself** button. It opens a pop-up quiz of up to **10 random questions** with shuffled answers, instant feedback with an explanation, and a score at the end. A toggle switches to **flashcards** (tap to flip, then "Still learning" or "I knew it"). Regions with no questions show a greyed-out **"Quiz unlocks with the first post"** button. Everything works in English, Spanish and Arabic.
+
+**Your decisions.** Up to 10 questions per quiz. You write every question through the admin page (Stage 7). For now `data/quizzes.json` is empty and the dev fixtures hold 3 sample questions (2 for S3, 1 for EBS) plus 2 that must stay hidden (a draft, and one about the still-locked S3 Tables).
+
+**Concepts used (in plain words).**
+
+- _Two keys must turn._ A question shows only when it's **live** in `quizzes.json` **and** its service is **published** in `services.json` (`availableQuestions()`). A quiz can never spoil a post that isn't out yet.
+- _The traffic light (state machine)._ `quizReducer()` only allows asking → answered → next → … → finished. "Answer twice" or "skip a question" simply do nothing. Because it's a plain function, the tests check every step without a browser.
+- _Fair shuffling._ `shuffle()` is the Fisher–Yates shuffle: every order is equally likely. Tests pass in a predictable "random" source so the results are repeatable.
+- _Answers keep their meaning in every language._ We shuffle answer **positions** once, so switching language mid-quiz doesn't move the right answer. `answerIndex` points at the same answer in all three languages.
+- _Lazy loading (dessert on order)._ `lazy(() => import('…/QuizDialog'))` puts the quiz in its own file (`QuizDialog-….js`), downloaded only when someone clicks Test yourself.
+- _A proper pop-up._ The browser's `<dialog>` with `showModal()` keeps focus inside, closes with Escape and dims the page.
+
+**A bug we met.** After closing the quiz with Escape, keyboard focus landed on the page body, so keyboard users lost their place. Guess 1: focus the button when closing. That didn't work in the real browser, because while a modal is open everything behind it is _inert_ and can't take focus. Fix: focus the button **after** the pop-up is gone (in a `useEffect` that watches `quizOpen`). A test checks it, and a real-browser script confirmed focus returns to "Test yourself".
+
+**Files touched.** `data/quizzes.json`, `data/dev-fixtures.json`, `schemas/quizzes.schema.json`, `scripts/validate-data.mjs`, `src/types.ts`, `src/lib/{data,quiz}.ts`, `src/features/quiz/{QuizDialog,Flashcards}.tsx`, `src/components/map/RegionSection.tsx`, `src/i18n/*`, `tests/quiz.test.tsx`.
+
+**How to verify it yourself.**
+
+1. `git pull`, `npm run dev`.
+2. Storage → **Test yourself**: 3 questions (only the published S3/EBS ones). Pick an answer: green or red plus an explanation. Finish to see your score, then **Try again**: a new order.
+3. Switch to **Flashcards**, tap a card to flip it, and press "I knew it".
+4. Press **Escape**: the quiz closes and the Test yourself button is focused again.
+5. Database shows the grey "Quiz unlocks with the first post".
+6. Try it in عربي (answer letters become أ ب ج د).
+7. Open DevTools → Network, reload, then open a quiz: a new `QuizDialog-….js` file downloads only then.
+8. `npm test` → 48 passed.
+
+**Quiz.**
+
+1. A question is `live` but its service is `locked`. Is it shown? Why?
+2. Why do we shuffle answer _positions_ instead of shuffling the text in each language?
+3. What does lazy loading change for a visitor who never opens a quiz?
+
+<details><summary>Answers</summary>
+
+1. No. Both keys must turn: live question **and** published service.
+2. So the correct answer stays the same one (`answerIndex`) in every language, and switching language mid-quiz doesn't change which option is right.
+3. Their browser never downloads the quiz code, so the page loads a little faster.
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ a translated answer list in a different order from English would mark the wrong answer as correct. The admin editor (Stage 7) should show the four answers side by side in all languages.
+- _What could break:_ with only one or two live questions, a 10-question quiz is just 1–2 questions. That's fine, but the button could say "3 questions" so visitors know what to expect.
+- _With more time:_ remember each visitor's best score per region in localStorage, and show it on the button.

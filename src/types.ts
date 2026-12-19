@@ -47,3 +47,23 @@ export interface Service {
   /** Percent of the region's map box, 0–100 on both axes. */
   mapPosition: { x: number; y: number };
 }
+
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
+export interface QuizQuestion {
+  id: string;
+  serviceId: string;
+  difficulty: Difficulty;
+  /** Only "live" questions about published services reach the site. */
+  status: 'draft' | 'live';
+  question: Localized;
+  /** Exactly four answers per language. */
+  options: LocalizedList;
+  /** Which of the four English answers is right (0–3). Same position in every language. */
+  answerIndex: number;
+  explanation: Localized;
+  flashcard?: { front: Localized; back: Localized };
+}
+
+/** Questions grouped by region id. */
+export type QuizBank = Record<string, QuizQuestion[]>;

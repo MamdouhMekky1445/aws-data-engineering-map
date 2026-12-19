@@ -1,0 +1,94 @@
+{
+  "$id": "quizzes.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Quiz questions grouped by region id. Only questions that are live AND about a published service are shown.",
+  "type": "object",
+  "propertyNames": {
+    "$ref": "defs.schema.json#/definitions/id"
+  },
+  "additionalProperties": {
+    "type": "array",
+    "items": {
+      "$ref": "#/definitions/question"
+    }
+  },
+  "definitions": {
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "serviceId",
+        "difficulty",
+        "status",
+        "question",
+        "options",
+        "answerIndex",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/definitions/id"
+        },
+        "serviceId": {
+          "$ref": "defs.schema.json#/definitions/id"
+        },
+        "difficulty": {
+          "enum": ["easy", "medium", "hard"]
+        },
+        "status": {
+          "enum": ["draft", "live"]
+        },
+        "question": {
+          "$ref": "defs.schema.json#/definitions/localized"
+        },
+        "options": {
+          "type": "object",
+          "required": ["en"],
+          "properties": {
+            "en": {
+              "$ref": "#/definitions/options"
+            },
+            "es": {
+              "$ref": "#/definitions/options"
+            },
+            "ar": {
+              "$ref": "#/definitions/options"
+            }
+          },
+          "additionalProperties": false
+        },
+        "answerIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "explanation": {
+          "$ref": "defs.schema.json#/definitions/localized"
+        },
+        "flashcard": {
+          "type": "object",
+          "required": ["front", "back"],
+          "properties": {
+            "front": {
+              "$ref": "defs.schema.json#/definitions/localized"
+            },
+            "back": {
+              "$ref": "defs.schema.json#/definitions/localized"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
