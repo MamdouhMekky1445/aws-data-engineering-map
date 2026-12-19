@@ -1,0 +1,182 @@
+[
+  {
+    "id": "storage",
+    "order": 1,
+    "title": {
+      "en": "Storage",
+      "es": "Almacenamiento",
+      "ar": "التخزين"
+    },
+    "description": {
+      "en": "Where data lands and lives: objects, blocks, files and backups.",
+      "es": "Donde los datos llegan y viven: objetos, bloques, archivos y copias de seguridad.",
+      "ar": "حيث تستقر البيانات: كائنات، كتل، ملفات ونسخ احتياطية."
+    },
+    "color": "#0E9F8A"
+  },
+  {
+    "id": "database",
+    "order": 2,
+    "title": {
+      "en": "Database",
+      "es": "Bases de datos",
+      "ar": "قواعد البيانات"
+    },
+    "description": {
+      "en": "Purpose-built databases and the Redshift data warehouse.",
+      "es": "Bases de datos especializadas y el almacén de datos Redshift.",
+      "ar": "قواعد بيانات متخصصة ومستودع البيانات Redshift."
+    },
+    "color": "#6366F1"
+  },
+  {
+    "id": "migration",
+    "order": 3,
+    "title": {
+      "en": "Migration & Transfer",
+      "es": "Migración y transferencia",
+      "ar": "الترحيل والنقل"
+    },
+    "description": {
+      "en": "Moving data and databases into AWS, online or by truck.",
+      "es": "Mover datos y bases de datos a AWS, en línea o en camión.",
+      "ar": "نقل البيانات وقواعد البيانات إلى AWS، عبر الشبكة أو بالشحن."
+    },
+    "color": "#F59E0B"
+  },
+  {
+    "id": "compute",
+    "order": 4,
+    "title": {
+      "en": "Compute & Containers",
+      "es": "Cómputo y contenedores",
+      "ar": "الحوسبة والحاويات"
+    },
+    "description": {
+      "en": "The engines that run your code: servers, functions and containers.",
+      "es": "Los motores que ejecutan tu código: servidores, funciones y contenedores.",
+      "ar": "المحركات التي تشغّل الكود: خوادم ودوال وحاويات."
+    },
+    "color": "#EF6C4D"
+  },
+  {
+    "id": "analytics",
+    "order": 5,
+    "title": {
+      "en": "Analytics",
+      "es": "Analítica",
+      "ar": "التحليلات"
+    },
+    "description": {
+      "en": "Catalog, transform, stream, query and visualize your data.",
+      "es": "Cataloga, transforma, transmite, consulta y visualiza tus datos.",
+      "ar": "فهرسة البيانات وتحويلها وبثها والاستعلام عنها وعرضها."
+    },
+    "color": "#8B5CF6"
+  },
+  {
+    "id": "integration",
+    "order": 6,
+    "title": {
+      "en": "Application Integration",
+      "es": "Integración de aplicaciones",
+      "ar": "تكامل التطبيقات"
+    },
+    "description": {
+      "en": "Queues, events and workflows that connect pipeline steps.",
+      "es": "Colas, eventos y flujos de trabajo que conectan los pasos de un pipeline.",
+      "ar": "طوابير وأحداث وسير عمل تربط خطوات خط البيانات."
+    },
+    "color": "#EC4899"
+  },
+  {
+    "id": "security",
+    "order": 7,
+    "title": {
+      "en": "Security, Identity & Compliance",
+      "es": "Seguridad, identidad y cumplimiento",
+      "ar": "الأمان والهوية والامتثال"
+    },
+    "description": {
+      "en": "Who can touch which data, and how it stays encrypted and protected.",
+      "es": "Quién puede tocar qué datos y cómo se mantienen cifrados y protegidos.",
+      "ar": "من يصل إلى أي بيانات، وكيف تبقى مشفرة ومحمية."
+    },
+    "color": "#DC2626"
+  },
+  {
+    "id": "networking",
+    "order": 8,
+    "title": {
+      "en": "Networking & Content Delivery",
+      "es": "Redes y entrega de contenido",
+      "ar": "الشبكات وتوصيل المحتوى"
+    },
+    "description": {
+      "en": "Private networks and fast, secure paths for your data.",
+      "es": "Redes privadas y caminos rápidos y seguros para tus datos.",
+      "ar": "شبكات خاصة ومسارات سريعة وآمنة لبياناتك."
+    },
+    "color": "#0EA5E9"
+  },
+  {
+    "id": "management",
+    "order": 9,
+    "title": {
+      "en": "Management & Governance",
+      "es": "Administración y gobernanza",
+      "ar": "الإدارة والحوكمة"
+    },
+    "description": {
+      "en": "Monitor, audit and define your infrastructure as code.",
+      "es": "Supervisa, audita y define tu infraestructura como código.",
+      "ar": "راقب ودقق وعرّف بنيتك التحتية ككود."
+    },
+    "color": "#65A30D"
+  },
+  {
+    "id": "ml",
+    "order": 10,
+    "title": {
+      "en": "Machine Learning & AI",
+      "es": "Machine Learning e IA",
+      "ar": "تعلم الآلة والذكاء الاصطناعي"
+    },
+    "description": {
+      "en": "Where prepared data becomes models, features and AI apps.",
+      "es": "Donde los datos preparados se convierten en modelos, features y apps de IA.",
+      "ar": "حيث تتحول البيانات المجهزة إلى نماذج وميزات وتطبيقات ذكاء اصطناعي."
+    },
+    "color": "#14B8A6"
+  },
+  {
+    "id": "devtools",
+    "order": 11,
+    "title": {
+      "en": "Developer Tools",
+      "es": "Herramientas para desarrolladores",
+      "ar": "أدوات المطورين"
+    },
+    "description": {
+      "en": "Build, test and deploy pipelines like software.",
+      "es": "Construye, prueba y despliega pipelines como software.",
+      "ar": "ابنِ واختبر وانشر خطوط البيانات كأنها برمجيات."
+    },
+    "color": "#64748B"
+  },
+  {
+    "id": "cost",
+    "order": 12,
+    "title": {
+      "en": "Cost & Other",
+      "es": "Costos y otros",
+      "ar": "التكلفة وأخرى"
+    },
+    "description": {
+      "en": "Keep the bill under control, and expose data through APIs.",
+      "es": "Mantén la factura bajo control y expone datos mediante APIs.",
+      "ar": "تحكّم في الفاتورة، وأتح البيانات عبر واجهات API."
+    },
+    "color": "#A16207"
+  }
+]

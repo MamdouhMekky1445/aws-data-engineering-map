@@ -1,0 +1,972 @@
+[
+  {
+    "id": "s3",
+    "category": "storage",
+    "name": "Amazon S3",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 16,
+      "y": 42
+    },
+    "equivalents": {
+      "azure": "Azure Blob Storage",
+      "gcp": "Cloud Storage"
+    }
+  },
+  {
+    "id": "s3-tables",
+    "category": "storage",
+    "name": "S3 Tables",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 32,
+      "y": 22
+    },
+    "equivalents": {
+      "azure": "—",
+      "gcp": "BigLake Iceberg tables"
+    }
+  },
+  {
+    "id": "s3-glacier",
+    "category": "storage",
+    "name": "S3 Glacier",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 30,
+      "y": 72
+    },
+    "equivalents": {
+      "azure": "Azure Blob Storage (Archive tier)",
+      "gcp": "Cloud Storage (Archive class)"
+    }
+  },
+  {
+    "id": "ebs",
+    "category": "storage",
+    "name": "Amazon EBS",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 43,
+      "y": 48
+    },
+    "equivalents": {
+      "azure": "Azure Managed Disks",
+      "gcp": "Persistent Disk"
+    }
+  },
+  {
+    "id": "efs",
+    "category": "storage",
+    "name": "Amazon EFS",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 58,
+      "y": 30
+    },
+    "equivalents": {
+      "azure": "Azure Files",
+      "gcp": "Filestore"
+    }
+  },
+  {
+    "id": "backup",
+    "category": "storage",
+    "name": "AWS Backup",
+    "icon": "storage",
+    "status": "locked",
+    "mapPosition": {
+      "x": 60,
+      "y": 74
+    },
+    "equivalents": {
+      "azure": "Azure Backup",
+      "gcp": "Backup and DR Service"
+    }
+  },
+  {
+    "id": "dynamodb",
+    "category": "database",
+    "name": "Amazon DynamoDB",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 36
+    }
+  },
+  {
+    "id": "rds",
+    "category": "database",
+    "name": "Amazon RDS",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 26,
+      "y": 64
+    }
+  },
+  {
+    "id": "aurora",
+    "category": "database",
+    "name": "Amazon Aurora",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 36,
+      "y": 30
+    }
+  },
+  {
+    "id": "redshift",
+    "category": "database",
+    "name": "Amazon Redshift",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 52
+    }
+  },
+  {
+    "id": "redshift-serverless",
+    "category": "database",
+    "name": "Redshift Serverless",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 66,
+      "y": 28
+    }
+  },
+  {
+    "id": "documentdb",
+    "category": "database",
+    "name": "Amazon DocumentDB",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 64,
+      "y": 74
+    }
+  },
+  {
+    "id": "memorydb",
+    "category": "database",
+    "name": "Amazon MemoryDB",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 80,
+      "y": 46
+    }
+  },
+  {
+    "id": "keyspaces",
+    "category": "database",
+    "name": "Amazon Keyspaces",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 84,
+      "y": 72
+    }
+  },
+  {
+    "id": "neptune",
+    "category": "database",
+    "name": "Amazon Neptune",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 80,
+      "y": 22
+    }
+  },
+  {
+    "id": "timestream",
+    "category": "database",
+    "name": "Amazon Timestream",
+    "icon": "database",
+    "status": "locked",
+    "mapPosition": {
+      "x": 44,
+      "y": 80
+    }
+  },
+  {
+    "id": "application-discovery",
+    "category": "migration",
+    "name": "Application Discovery Service",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "application-migration",
+    "category": "migration",
+    "name": "Application Migration Service",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 23,
+      "y": 66
+    }
+  },
+  {
+    "id": "dms",
+    "category": "migration",
+    "name": "AWS DMS",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 34,
+      "y": 34
+    }
+  },
+  {
+    "id": "sct",
+    "category": "migration",
+    "name": "Schema Conversion Tool",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 45,
+      "y": 66
+    }
+  },
+  {
+    "id": "datasync",
+    "category": "migration",
+    "name": "AWS DataSync",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 55,
+      "y": 34
+    }
+  },
+  {
+    "id": "snowball",
+    "category": "migration",
+    "name": "AWS Snowball",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 66,
+      "y": 66
+    }
+  },
+  {
+    "id": "data-exchange",
+    "category": "migration",
+    "name": "AWS Data Exchange",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 77,
+      "y": 34
+    }
+  },
+  {
+    "id": "transfer-family",
+    "category": "migration",
+    "name": "AWS Transfer Family",
+    "icon": "migration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 66
+    }
+  },
+  {
+    "id": "ec2",
+    "category": "compute",
+    "name": "Amazon EC2",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "graviton",
+    "category": "compute",
+    "name": "AWS Graviton",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 23,
+      "y": 66
+    }
+  },
+  {
+    "id": "lambda",
+    "category": "compute",
+    "name": "AWS Lambda",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 34,
+      "y": 34
+    }
+  },
+  {
+    "id": "sam",
+    "category": "compute",
+    "name": "AWS SAM",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 45,
+      "y": 66
+    }
+  },
+  {
+    "id": "batch",
+    "category": "compute",
+    "name": "AWS Batch",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 55,
+      "y": 34
+    }
+  },
+  {
+    "id": "ecs",
+    "category": "compute",
+    "name": "Amazon ECS",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 66,
+      "y": 66
+    }
+  },
+  {
+    "id": "ecr",
+    "category": "compute",
+    "name": "Amazon ECR",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 77,
+      "y": 34
+    }
+  },
+  {
+    "id": "eks",
+    "category": "compute",
+    "name": "Amazon EKS",
+    "icon": "compute",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 66
+    }
+  },
+  {
+    "id": "glue",
+    "category": "analytics",
+    "name": "AWS Glue",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "glue-databrew",
+    "category": "analytics",
+    "name": "Glue DataBrew",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 18,
+      "y": 66
+    }
+  },
+  {
+    "id": "glue-data-quality",
+    "category": "analytics",
+    "name": "Glue Data Quality",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 25,
+      "y": 34
+    }
+  },
+  {
+    "id": "lake-formation",
+    "category": "analytics",
+    "name": "AWS Lake Formation",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 31,
+      "y": 66
+    }
+  },
+  {
+    "id": "athena",
+    "category": "analytics",
+    "name": "Amazon Athena",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 37,
+      "y": 34
+    }
+  },
+  {
+    "id": "emr",
+    "category": "analytics",
+    "name": "Amazon EMR",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 44,
+      "y": 66
+    }
+  },
+  {
+    "id": "emr-serverless",
+    "category": "analytics",
+    "name": "EMR Serverless",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 34
+    }
+  },
+  {
+    "id": "kinesis-data-streams",
+    "category": "analytics",
+    "name": "Kinesis Data Streams",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 56,
+      "y": 66
+    }
+  },
+  {
+    "id": "data-firehose",
+    "category": "analytics",
+    "name": "Amazon Data Firehose",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 63,
+      "y": 34
+    }
+  },
+  {
+    "id": "managed-flink",
+    "category": "analytics",
+    "name": "Managed Service for Apache Flink",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 69,
+      "y": 66
+    }
+  },
+  {
+    "id": "msk",
+    "category": "analytics",
+    "name": "Amazon MSK",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 75,
+      "y": 34
+    }
+  },
+  {
+    "id": "opensearch",
+    "category": "analytics",
+    "name": "Amazon OpenSearch Service",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 82,
+      "y": 66
+    }
+  },
+  {
+    "id": "quicksight",
+    "category": "analytics",
+    "name": "Amazon QuickSight",
+    "icon": "analytics",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  },
+  {
+    "id": "sqs",
+    "category": "integration",
+    "name": "Amazon SQS",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "sns",
+    "category": "integration",
+    "name": "Amazon SNS",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 27,
+      "y": 66
+    }
+  },
+  {
+    "id": "step-functions",
+    "category": "integration",
+    "name": "AWS Step Functions",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 42,
+      "y": 34
+    }
+  },
+  {
+    "id": "eventbridge",
+    "category": "integration",
+    "name": "Amazon EventBridge",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 58,
+      "y": 66
+    }
+  },
+  {
+    "id": "appflow",
+    "category": "integration",
+    "name": "Amazon AppFlow",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 73,
+      "y": 34
+    }
+  },
+  {
+    "id": "mwaa",
+    "category": "integration",
+    "name": "Amazon MWAA (Airflow)",
+    "icon": "integration",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 66
+    }
+  },
+  {
+    "id": "iam",
+    "category": "security",
+    "name": "AWS IAM",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "kms",
+    "category": "security",
+    "name": "AWS KMS",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 27,
+      "y": 66
+    }
+  },
+  {
+    "id": "macie",
+    "category": "security",
+    "name": "Amazon Macie",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 42,
+      "y": 34
+    }
+  },
+  {
+    "id": "secrets-manager",
+    "category": "security",
+    "name": "AWS Secrets Manager",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 58,
+      "y": 66
+    }
+  },
+  {
+    "id": "waf",
+    "category": "security",
+    "name": "AWS WAF",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 73,
+      "y": 34
+    }
+  },
+  {
+    "id": "shield",
+    "category": "security",
+    "name": "AWS Shield",
+    "icon": "security",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 66
+    }
+  },
+  {
+    "id": "vpc",
+    "category": "networking",
+    "name": "Amazon VPC",
+    "icon": "networking",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "privatelink",
+    "category": "networking",
+    "name": "PrivateLink / VPC Endpoints",
+    "icon": "networking",
+    "status": "locked",
+    "mapPosition": {
+      "x": 31,
+      "y": 66
+    }
+  },
+  {
+    "id": "direct-connect",
+    "category": "networking",
+    "name": "AWS Direct Connect",
+    "icon": "networking",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 34
+    }
+  },
+  {
+    "id": "route53",
+    "category": "networking",
+    "name": "Amazon Route 53",
+    "icon": "networking",
+    "status": "locked",
+    "mapPosition": {
+      "x": 69,
+      "y": 66
+    }
+  },
+  {
+    "id": "cloudfront",
+    "category": "networking",
+    "name": "Amazon CloudFront",
+    "icon": "networking",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  },
+  {
+    "id": "cloudwatch",
+    "category": "management",
+    "name": "Amazon CloudWatch",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "cloudtrail",
+    "category": "management",
+    "name": "AWS CloudTrail",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 25,
+      "y": 66
+    }
+  },
+  {
+    "id": "config",
+    "category": "management",
+    "name": "AWS Config",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 37,
+      "y": 34
+    }
+  },
+  {
+    "id": "cloudformation",
+    "category": "management",
+    "name": "AWS CloudFormation",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 66
+    }
+  },
+  {
+    "id": "parameter-store",
+    "category": "management",
+    "name": "SSM Parameter Store",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 63,
+      "y": 34
+    }
+  },
+  {
+    "id": "managed-grafana",
+    "category": "management",
+    "name": "Amazon Managed Grafana",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 75,
+      "y": 66
+    }
+  },
+  {
+    "id": "well-architected-tool",
+    "category": "management",
+    "name": "Well-Architected Tool",
+    "icon": "management",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  },
+  {
+    "id": "sagemaker",
+    "category": "ml",
+    "name": "Amazon SageMaker",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "sagemaker-feature-store",
+    "category": "ml",
+    "name": "SageMaker Feature Store",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 25,
+      "y": 66
+    }
+  },
+  {
+    "id": "ground-truth",
+    "category": "ml",
+    "name": "SageMaker Ground Truth",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 37,
+      "y": 34
+    }
+  },
+  {
+    "id": "data-wrangler",
+    "category": "ml",
+    "name": "SageMaker Data Wrangler",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 66
+    }
+  },
+  {
+    "id": "bedrock",
+    "category": "ml",
+    "name": "Amazon Bedrock",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 63,
+      "y": 34
+    }
+  },
+  {
+    "id": "kendra",
+    "category": "ml",
+    "name": "Amazon Kendra",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 75,
+      "y": 66
+    }
+  },
+  {
+    "id": "amazon-quick",
+    "category": "ml",
+    "name": "Amazon Quick",
+    "icon": "ml",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  },
+  {
+    "id": "cli",
+    "category": "devtools",
+    "name": "AWS CLI",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "sdks",
+    "category": "devtools",
+    "name": "AWS SDKs",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 25,
+      "y": 66
+    }
+  },
+  {
+    "id": "cdk",
+    "category": "devtools",
+    "name": "AWS CDK",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 37,
+      "y": 34
+    }
+  },
+  {
+    "id": "codecommit",
+    "category": "devtools",
+    "name": "AWS CodeCommit",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 66
+    }
+  },
+  {
+    "id": "codebuild",
+    "category": "devtools",
+    "name": "AWS CodeBuild",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 63,
+      "y": 34
+    }
+  },
+  {
+    "id": "codedeploy",
+    "category": "devtools",
+    "name": "AWS CodeDeploy",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 75,
+      "y": 66
+    }
+  },
+  {
+    "id": "codepipeline",
+    "category": "devtools",
+    "name": "AWS CodePipeline",
+    "icon": "devtools",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  },
+  {
+    "id": "budgets",
+    "category": "cost",
+    "name": "AWS Budgets",
+    "icon": "cost",
+    "status": "locked",
+    "mapPosition": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "cost-explorer",
+    "category": "cost",
+    "name": "AWS Cost Explorer",
+    "icon": "cost",
+    "status": "locked",
+    "mapPosition": {
+      "x": 50,
+      "y": 66
+    }
+  },
+  {
+    "id": "api-gateway",
+    "category": "cost",
+    "name": "Amazon API Gateway",
+    "icon": "cost",
+    "status": "locked",
+    "mapPosition": {
+      "x": 88,
+      "y": 34
+    }
+  }
+]

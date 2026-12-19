@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import Ajv from 'ajv';
+import defs from '../schemas/defs.schema.json';
+import servicesSchema from '../schemas/services.schema.json';
+import categoriesSchema from '../schemas/categories.schema.json';
+import servicesJson from '../data/services.json';
+import categoriesJson from '../data/categories.json';
+import fixtures from '../data/dev-fixtures.json';
+import { applyFixtures, progress, servicesIn } from '../src/lib/data';
+import type { Service } from '../src/types';
+
+const ajv = new Ajv({ allErrors: true });
+ajv.addSchema(defs);
+const base = servicesJson as unknown as Service[];
+
+describe('data files', () => {
+  it('match their JSON Schemas', () => {
+    expect(ajv.validate(categoriesSchema, categoriesJson), ajv.errorsText()).toBe(true);
+    expect(ajv.validate(servicesSchema, servicesJson), ajv.errorsText()).toBe(true);
+  });
+
+  it('has 12 regions and 86 services, all locked in the real data', () => {
+    expect(categoriesJson).toHaveLength(12);
+    expect(base).toHaveLength(86);
+    expect(base.every((s) => s.status === 'locked')).toBe(true);
+  });
+
+  it('gives every service a unique id and a real category', () => {
+    const ids = base.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const cats = new Set(categoriesJson.map((c) => c.id));
+    expect(base.filter((s) => !cats.has(s.category))).toEqual([]);
+  });
+
+  it('rejects a published service without a LinkedIn URL', () => {
+    const bad = [{ ...base[0], status: 'published' }];
+    expect(ajv.validate(servicesSchema, bad)).toBe(false);
+  });
+
+  it('dev fixtures produce valid published services', () => {
+    const merged = applyFixtures(base, fixtures.services as Record<string, Partial<Service>>);
+    expect(ajv.validate(servicesSchema, merged), ajv.errorsText()).toBe(true);
+    expect(progress(servicesIn('storage', merged))).toEqual({ published: 2, total: 6 });
+  });
+});

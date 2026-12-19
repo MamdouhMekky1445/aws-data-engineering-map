@@ -1,0 +1,79 @@
+{
+  "$comment": "DEV ONLY. Merged over services.json by `npm run dev` and tests so the card can be built. Never used in production builds.",
+  "services": {
+    "s3": {
+      "status": "published",
+      "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "publishDate": "2026-12-01",
+      "summary": {
+        "en": "Object storage for any amount of data, and the usual landing zone of an AWS data lake.",
+        "es": "Almacenamiento de objetos para cualquier volumen de datos y la zona de aterrizaje habitual de un data lake en AWS.",
+        "ar": "تخزين كائنات لأي حجم من البيانات، وهو نقطة الهبوط المعتادة لبحيرة البيانات على AWS."
+      },
+      "useCases": {
+        "en": [
+          "Keep raw and processed files for a data lake",
+          "Feed Glue, Athena, EMR and Redshift Spectrum",
+          "Archive cheaply with lifecycle rules to Glacier"
+        ],
+        "es": [
+          "Guardar archivos en bruto y procesados de un data lake",
+          "Alimentar Glue, Athena, EMR y Redshift Spectrum",
+          "Archivar a bajo costo con reglas de ciclo de vida hacia Glacier"
+        ],
+        "ar": [
+          "حفظ الملفات الخام والمعالجة في بحيرة البيانات",
+          "تغذية Glue وAthena وEMR وRedshift Spectrum",
+          "الأرشفة بتكلفة منخفضة عبر قواعد دورة الحياة إلى Glacier"
+        ]
+      },
+      "fact": {
+        "en": "S3 is designed for 99.999999999% (11 nines) durability.",
+        "es": "S3 está diseñado para una durabilidad del 99,999999999% (11 nueves).",
+        "ar": "صُمم S3 لمتانة 99.999999999% (أحد عشر تسعة)."
+      },
+      "examTip": {
+        "en": "Know the storage classes, lifecycle rules, and SSE-S3 vs SSE-KMS vs SSE-C.",
+        "es": "Conoce las clases de almacenamiento, las reglas de ciclo de vida y SSE-S3 vs SSE-KMS vs SSE-C.",
+        "ar": "اعرف فئات التخزين وقواعد دورة الحياة والفرق بين SSE-S3 وSSE-KMS وSSE-C."
+      }
+    },
+    "ebs": {
+      "status": "published",
+      "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "publishDate": "2026-12-08",
+      "summary": {
+        "en": "Block storage volumes for EC2, like a virtual hard drive attached to one instance.",
+        "es": "Volúmenes de almacenamiento en bloque para EC2, como un disco duro virtual conectado a una instancia.",
+        "ar": "وحدات تخزين كتلية لـ EC2، تشبه قرصًا صلبًا افتراضيًا متصلًا بخادم واحد."
+      },
+      "useCases": {
+        "en": [
+          "Boot and database volumes for EC2",
+          "Low-latency workloads that need a file system on disk",
+          "Point-in-time backups with snapshots"
+        ],
+        "es": [
+          "Volúmenes de arranque y de bases de datos en EC2",
+          "Cargas de trabajo de baja latencia",
+          "Copias de seguridad puntuales con snapshots"
+        ],
+        "ar": [
+          "أقراص التشغيل وقواعد البيانات على EC2",
+          "أحمال عمل تحتاج زمن استجابة منخفضًا",
+          "نسخ احتياطية لحظية عبر اللقطات (Snapshots)"
+        ]
+      },
+      "fact": {
+        "en": "Elastic Volumes let you change size and type without detaching the volume.",
+        "es": "Elastic Volumes permite cambiar el tamaño y el tipo sin desconectar el volumen.",
+        "ar": "تتيح Elastic Volumes تغيير الحجم والنوع دون فصل القرص."
+      },
+      "examTip": {
+        "en": "An EBS volume lives in one Availability Zone; move it with a snapshot.",
+        "es": "Un volumen EBS vive en una sola zona de disponibilidad; muévelo con un snapshot.",
+        "ar": "يعيش قرص EBS في منطقة توفر واحدة؛ انقله عبر لقطة."
+      }
+    }
+  }
+}

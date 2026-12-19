@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, sans-serif;
+  --color-ink: #0f1b2d;
+  --color-ink-2: #33415c;
+  --color-muted: #51607a;
+  --color-line: #e3eaf2;
+  --color-page: #f7fafc;
+  --color-chip: #eef3f8;
+  --color-linkedin: #0a66c2;
+  --color-amber: #f59e0b;
+}
+
+html[lang='ar'] {
+  --font-sans: 'IBM Plex Sans Arabic', Inter, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* The dotted sea behind every island. */
+.sea {
+  background-color: #e6f2fa;
+  background-image: radial-gradient(#c9e1f1 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Unlocked pins pulse softly so visitors know they can click them. */
+@keyframes pin-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--region) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+.pin-glow {
+  animation: pin-glow 2s ease-out infinite;
+}
+
+/* Plays once, the first time this browser sees a newly published service. */
+@keyframes pin-unlock {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.18) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.pin-unlock {
+  animation:
+    pin-unlock 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.2) both,
+    pin-glow 2s ease-out 0.7s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-glow,
+  .pin-unlock {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

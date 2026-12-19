@@ -1,0 +1,120 @@
+import type { Category, Service } from '../../types';
+import { lang, pick, pickList, useT } from '../../i18n';
+import { CloseIcon, ServiceIcon } from '../icons';
+
+function formatDate(iso: string): string {
+  // Parse as a calendar date (no time zone shift), then format for the visitor's language.
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang, {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  });
+}
+
+const label =
+  'mb-1.5 text-xs font-bold uppercase tracking-[.06em] text-[color-mix(in_srgb,var(--region)_70%,black)]';
+
+/**
+ * The preview card for a published service. Stage 3 adds "Similar in other clouds"
+ * and the feedback box; Stage 4 switches the language.
+ */
+export function ServiceCard({
+  service,
+  category,
+  onClose,
+}: {
+  service: Service;
+  category: Category;
+  onClose: () => void;
+}) {
+  const t = useT();
+  const uses = pickList(service.useCases);
+  return (
+    <article
+      aria-labelledby={`card-${service.id}`}
+      className="flex flex-col gap-4 rounded-3xl border border-line bg-white p-6 shadow-[0_12px_32px_rgba(15,27,45,.08)]"
+    >
+      <header className="flex items-center gap-3.5">
+        <div
+          className="flex h-12 w-12 items-center justify-center rounded-[14px]"
+          style={{
+            background: 'color-mix(in srgb, var(--region) 18%, white)',
+            color: 'color-mix(in srgb, var(--region) 70%, black)',
+          }}
+        >
+          <ServiceIcon icon={service.icon} size={24} />
+        </div>
+        <div className="flex-1">
+          <h3 id={`card-${service.id}`} className="font-display text-[22px] font-bold">
+            {service.name}
+          </h3>
+          <p className="text-[13px] text-muted">
+            {pick(category.title)}
+            {service.publishDate && (
+              <>
+                {' '}
+                · {t.published} {formatDate(service.publishDate)}
+              </>
+            )}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t.close}
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line text-muted hover:bg-chip"
+        >
+          <CloseIcon size={18} />
+        </button>
+      </header>
+
+      {service.summary && (
+        <section>
+          <h4 className={label}>{t.what}</h4>
+          <p className="text-[15px] leading-relaxed">{pick(service.summary)}</p>
+        </section>
+      )}
+
+      {uses.length > 0 && (
+        <section>
+          <h4 className={label}>{t.when}</h4>
+          <ul className="flex flex-col gap-1.5">
+            {uses.map((u) => (
+              <li key={u} className="flex gap-2.5 text-sm leading-normal">
+                <span aria-hidden="true" className="font-bold" style={{ color: 'var(--region)' }}>
+                  ✓
+                </span>
+                <span>{u}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {service.fact && (
+        <section className="rounded-[14px] bg-[#F2F8FC] p-3.5">
+          <h4 className="mb-1 text-xs font-bold text-ink-2">{t.fact}</h4>
+          <p className="text-sm leading-normal">{pick(service.fact)}</p>
+        </section>
+      )}
+
+      {service.examTip && (
+        <section className="rounded-[14px] bg-[#FFF6E5] p-3.5">
+          <h4 className="mb-1 text-xs font-bold text-[#8A5300]">{t.tip}</h4>
+          <p className="text-sm leading-normal">{pick(service.examTip)}</p>
+        </section>
+      )}
+
+      {service.linkedinUrl && (
+        <a
+          href={service.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-12 items-center justify-center rounded-xl bg-linkedin font-semibold text-white no-underline hover:bg-[#08539e]"
+        >
+          {t.read}
+        </a>
+      )}
+    </article>
+  );
+}
