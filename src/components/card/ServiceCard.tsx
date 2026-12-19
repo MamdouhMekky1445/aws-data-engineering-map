@@ -136,7 +136,7 @@ export function ServiceCard({
                 type="button"
                 onClick={onQuiz}
                 aria-label={`${t.quizService(service.name)}, ${t.questionCount(quizCount)}`}
-                className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line px-3 py-2 text-center text-sm font-semibold text-ink hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
+                className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[color-mix(in_srgb,var(--region)_45%,white)] bg-[color-mix(in_srgb,var(--region)_14%,white)] px-3 py-2 text-center text-sm font-semibold text-ink hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_22%,white)]"
               >
                 <svg
                   width="15"
