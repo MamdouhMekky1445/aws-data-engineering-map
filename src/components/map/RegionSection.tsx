@@ -30,19 +30,30 @@ export function RegionSection({
   const selected = services.find((s) => s.id === selectedId && s.status === 'published');
   const { published, total } = progress(services);
   const title = pick(category.title);
-  const [quizOpen, setQuizOpen] = useState(false);
-  const testButton = useRef<HTMLButtonElement>(null);
+  // Which quiz is open: the whole region, one service, or none.
+  const [quizScope, setQuizScope] = useState<{ serviceId?: string } | null>(null);
+  const quizOpen = quizScope !== null;
+  const opener = useRef<HTMLElement | null>(null);
   const wasOpen = useRef(false);
-  // After the quiz closes, give keyboard users their place back. This must run
-  // once the dialog is gone: while a modal is open the rest of the page is inert.
+  // After the quiz closes, give keyboard users their place back (the button that
+  // opened it). This must run once the dialog is gone: while a modal is open the
+  // rest of the page is inert and can't take focus.
   useEffect(() => {
-    if (wasOpen.current && !quizOpen) testButton.current?.focus();
+    if (wasOpen.current && !quizOpen) opener.current?.focus();
     wasOpen.current = quizOpen;
   }, [quizOpen]);
+  const openQuiz = (serviceId?: string) => {
+    opener.current = document.activeElement as HTMLElement | null;
+    setQuizScope({ serviceId });
+  };
   const questions = useMemo(
     () => availableQuestions(category.id, quizzes, services),
     [category.id, services],
   );
+  const quizQuestions = quizScope?.serviceId
+    ? questions.filter((q) => q.serviceId === quizScope.serviceId)
+    : questions;
+  const quizService = services.find((s) => s.id === quizScope?.serviceId);
   const number = String(category.order).padStart(2, '0');
 
   return (
@@ -77,8 +88,7 @@ export function RegionSection({
         {questions.length > 0 ? (
           <button
             type="button"
-            ref={testButton}
-            onClick={() => setQuizOpen(true)}
+            onClick={() => openQuiz()}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-ink px-[18px] text-sm font-semibold text-white hover:bg-[#1c2c45]"
           >
             <svg
@@ -132,6 +142,8 @@ export function RegionSection({
               service={selected}
               category={category}
               onClose={() => setSelectedId(null)}
+              quizCount={questions.filter((q) => q.serviceId === selected.id).length}
+              onQuiz={() => openQuiz(selected.id)}
             />
           ) : published === 0 ? (
             <EmptyRegionPanel count={total} suggestion={suggestion} />
@@ -148,8 +160,9 @@ export function RegionSection({
           <QuizDialog
             regionTitle={title}
             regionNumber={number}
-            questions={questions}
-            onClose={() => setQuizOpen(false)}
+            serviceName={quizService?.name}
+            questions={quizQuestions}
+            onClose={() => setQuizScope(null)}
           />
         </Suspense>
       )}

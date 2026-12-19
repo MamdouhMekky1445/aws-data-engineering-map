@@ -85,4 +85,7 @@ export const ar: UiStrings = {
   knewIt: 'كنت أعرفها',
   cardsDone: (k, total) => `عرفت ${k} من ${total} بطاقات.`,
   loading: 'جارٍ التحميل…',
+  quizService: (name) => `اختبرني في ${name}`,
+  quizServiceSoon: 'اختبار هذه الخدمة قريبًا',
+  questionCount: (n) => (n === 1 ? 'سؤال واحد' : `${Math.min(n, 10)} أسئلة`),
 };

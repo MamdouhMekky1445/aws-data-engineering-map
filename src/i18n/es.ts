@@ -83,4 +83,7 @@ export const es: UiStrings = {
   knewIt: 'Lo sabía',
   cardsDone: (k, total) => `Sabías ${k} de ${total} tarjetas.`,
   loading: 'Cargando…',
+  quizService: (name) => `Ponme a prueba en ${name}`,
+  quizServiceSoon: 'Quiz de este servicio próximamente',
+  questionCount: (n) => (n === 1 ? '1 pregunta' : `${Math.min(n, 10)} preguntas`),
 };

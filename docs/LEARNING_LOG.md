@@ -260,3 +260,13 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ a translated answer list in a different order from English would mark the wrong answer as correct. The admin editor (Stage 7) should show the four answers side by side in all languages.
 - _What could break:_ with only one or two live questions, a 10-question quiz is just 1–2 questions. That's fine, but the button could say "3 questions" so visitors know what to expect.
 - _With more time:_ remember each visitor's best score per region in localStorage, and show it on the button.
+
+### Stage 5 follow-up: a quiz for one service (your request)
+
+**What changed.** Quizzes were per island (region). Now each service card also has a **"Quiz me on Amazon S3 · 2 questions"** button that opens the same pop-up with only that service's questions. A service with no live questions shows a greyed-out "Quiz for this service coming soon". The island-wide **Test yourself** button is unchanged.
+
+**How it works.** No new data was needed: every question already has a `serviceId`. The region keeps one piece of state, _which quiz is open_ (`{ serviceId?: string } | null`). No `serviceId` means the whole region, and a `serviceId` means filter the questions to that service. The same `QuizDialog` brick handles both, with the service name added to its title.
+
+**Reusing the focus fix.** Instead of remembering one specific button, the region now remembers _whichever element opened the quiz_ (`document.activeElement` at the moment of the click), and focus goes back there when the pop-up closes.
+
+**Check it yourself.** Open the S3 card → **Quiz me on Amazon S3** → 2 questions. Open EBS → 1 question. `npm test` → 50 passed.

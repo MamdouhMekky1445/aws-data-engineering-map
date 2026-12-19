@@ -1,6 +1,6 @@
 import type { Category, Service } from '../../types';
 import { useI18n } from '../../i18n';
-import { CloseIcon, ServiceIcon } from '../icons';
+import { CloseIcon, LockIcon, ServiceIcon } from '../icons';
 import { CloudEquivalents } from './CloudEquivalents';
 import { FeedbackBox } from './FeedbackBox';
 
@@ -23,10 +23,15 @@ export function ServiceCard({
   service,
   category,
   onClose,
+  quizCount = 0,
+  onQuiz,
 }: {
   service: Service;
   category: Category;
   onClose: () => void;
+  /** Live questions about this service; 0 shows a greyed-out button. */
+  quizCount?: number;
+  onQuiz?: () => void;
 }) {
   const { t, pick, pickList, locale } = useI18n();
   const uses = pickList(service.useCases);
@@ -133,6 +138,45 @@ export function ServiceCard({
           </span>
         </a>
       )}
+
+      {onQuiz &&
+        (quizCount > 0 ? (
+          <button
+            type="button"
+            onClick={onQuiz}
+            className="-mt-2 flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-center font-semibold text-white hover:bg-[#1c2c45]"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 11l3 3 8-8" />
+              <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+            </svg>
+            <span>
+              {t.quizService(service.name)}{' '}
+              <span className="font-normal whitespace-nowrap opacity-75">
+                · {t.questionCount(quizCount)}
+              </span>
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            aria-disabled="true"
+            className="-mt-2 flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-dashed border-[#C9D6E3] bg-[#EEF1F5] px-5 py-2.5 text-center text-sm font-semibold text-[#5A6780]"
+          >
+            <LockIcon size={15} />
+            {t.quizServiceSoon}
+          </button>
+        ))}
 
       {/* key: a fresh box (empty whiteboard) for each service */}
       <FeedbackBox key={service.id} targetId={service.id} />

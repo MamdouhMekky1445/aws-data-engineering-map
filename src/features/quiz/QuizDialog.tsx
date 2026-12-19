@@ -15,11 +15,14 @@ import { Flashcards } from './Flashcards';
 export default function QuizDialog({
   regionTitle,
   regionNumber,
+  serviceName,
   questions,
   onClose,
 }: {
   regionTitle: string;
   regionNumber: string;
+  /** Set for a single-service quiz ("Quiz me on S3"). */
+  serviceName?: string;
   questions: QuizQuestion[];
   onClose: () => void;
 }) {
@@ -54,7 +57,7 @@ export default function QuizDialog({
       <div className="flex max-h-[calc(100dvh-24px)] flex-col gap-4 overflow-y-auto p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id={titleId} className="sr-only">
-            {t.quizTitle(regionTitle)}
+            {t.quizTitle(serviceName ?? regionTitle)}
           </h2>
           <span
             aria-hidden="true"
@@ -66,6 +69,14 @@ export default function QuizDialog({
           >
             {regionNumber} {regionTitle}
           </span>
+          {serviceName && (
+            <span
+              aria-hidden="true"
+              className="rounded-lg bg-chip px-2.5 py-1.5 text-[13px] font-bold"
+            >
+              {serviceName}
+            </span>
+          )}
           <div
             role="group"
             aria-label={t.mode}

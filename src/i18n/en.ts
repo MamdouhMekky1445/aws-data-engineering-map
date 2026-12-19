@@ -81,6 +81,9 @@ export const en = {
   knewIt: 'I knew it',
   cardsDone: (k: number, total: number) => `You knew ${k} of ${total} cards.`,
   loading: 'Loading…',
+  quizService: (name: string) => `Quiz me on ${name}`,
+  quizServiceSoon: 'Quiz for this service coming soon',
+  questionCount: (n: number) => (n === 1 ? '1 question' : `${Math.min(n, 10)} questions`),
 };
 
 export type UiStrings = typeof en;

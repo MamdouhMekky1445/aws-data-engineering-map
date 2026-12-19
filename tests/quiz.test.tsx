@@ -145,3 +145,28 @@ describe('closing the quiz', () => {
     expect(document.activeElement).toBe(open);
   });
 });
+
+describe('single-service quiz', () => {
+  const storage = categories.find((c) => c.id === 'storage')!;
+
+  it('quizzes only on the open service and returns focus to its button', async () => {
+    const user = userEvent.setup();
+    render(<RegionSection category={storage} services={servicesIn('storage')} />);
+    const button = screen.getByRole('button', { name: /Quiz me on Amazon S3/ });
+    expect(button).toHaveTextContent('2 questions');
+    await user.click(button);
+    const dialog = await screen.findByRole('dialog', { name: 'Test yourself: Amazon S3' });
+    expect(within(dialog).getByText(/Question 1 of 2/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('follows the service shown on the card', async () => {
+    const user = userEvent.setup();
+    render(<RegionSection category={storage} services={servicesIn('storage')} />);
+    await user.click(screen.getAllByRole('button', { name: 'Amazon EBS, Open card' })[0]);
+    await user.click(screen.getByRole('button', { name: /Quiz me on Amazon EBS/ }));
+    const dialog = await screen.findByRole('dialog', { name: 'Test yourself: Amazon EBS' });
+    expect(within(dialog).getByText(/Question 1 of 1/)).toBeInTheDocument();
+  });
+});
