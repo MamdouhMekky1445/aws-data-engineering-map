@@ -6,11 +6,26 @@
     "type": "object",
     "required": ["id", "order", "title", "description", "color"],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/definitions/id" },
-      "order": { "type": "integer", "minimum": 0 },
-      "title": { "$ref": "defs.schema.json#/definitions/localized" },
-      "description": { "$ref": "defs.schema.json#/definitions/localized" },
-      "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      "id": {
+        "$ref": "defs.schema.json#/definitions/id"
+      },
+      "order": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "title": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
+      "shortTitle": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
+      "description": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
+      "color": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
     },
     "additionalProperties": false
   }

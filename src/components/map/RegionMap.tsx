@@ -5,6 +5,7 @@ import { trailOrder, trailPath } from '../../lib/trail';
 import { getSeenUnlocks, markUnlocksSeen, newUnlocks } from '../../lib/unlocks';
 import { Island } from './Island';
 import { Pin } from './Pin';
+import { mapHeight } from './shapes';
 
 interface RegionMapProps {
   categoryId: string;
@@ -68,7 +69,8 @@ export function RegionMap({
     <div
       role="group"
       aria-label={t.mapLabel(regionTitle)}
-      className="sea relative h-[520px] min-w-0 overflow-hidden rounded-3xl border border-[#D3E6F3]"
+      className="sea relative min-w-0 overflow-hidden rounded-3xl border border-[#D3E6F3]"
+      style={{ height: mapHeight(services.length) }}
     >
       <Island categoryId={categoryId} trail={trail} />
       {ordered.map((s, i) => (

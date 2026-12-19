@@ -3,21 +3,37 @@ import { useT } from '../i18n';
 import { TopBar } from '../components/layout/TopBar';
 import { Footer } from '../components/layout/Footer';
 import { RegionSection } from '../components/map/RegionSection';
+import { MoreRegions } from '../components/overview/MoreRegions';
 
-// Stage 1 renders the Storage region only; Stage 2 maps over every category.
-const STAGE_1_REGIONS = ['storage'];
+// The first two regions are shown in full at the top (as in the mockup);
+// the "More regions" cards then act as a table of contents for the rest.
+const FEATURED = 2;
 
 export function Home() {
   const t = useT();
   const total = progress(services);
-  const shown = categories.filter((c) => STAGE_1_REGIONS.includes(c.id));
+  const featured = categories.slice(0, FEATURED);
+  const rest = categories.slice(FEATURED);
+  // Where an empty region sends visitors: the first region with something published, else Storage.
+  const suggestion =
+    categories.find((c) => progress(servicesIn(c.id)).published > 0) ?? categories[0];
+
+  const region = (c: (typeof categories)[number]) => (
+    <RegionSection
+      key={c.id}
+      category={c}
+      services={servicesIn(c.id)}
+      suggestion={suggestion.id === c.id ? undefined : suggestion}
+    />
+  );
+
   return (
     <>
-      <TopBar categories={shown} published={total.published} total={total.total} />
+      <TopBar categories={categories} published={total.published} total={total.total} />
       <main id="top" className="min-h-[calc(100vh-140px)]">
         <section className="mx-auto flex max-w-[1280px] flex-wrap items-end gap-10 px-5 pt-16 pb-10 sm:px-8">
           <div className="min-w-0 flex-[999_1_560px]">
-            <p className="text-[13px] font-semibold uppercase tracking-[.08em] text-[#0E7C6B]">
+            <p className="text-[13px] font-semibold tracking-[.08em] text-[#0E7C6B] uppercase">
               {t.kicker}
             </p>
             <h1 className="mt-3 mb-4 font-display text-[40px] leading-[1.05] font-bold tracking-[-0.02em] sm:text-[56px]">
@@ -42,9 +58,9 @@ export function Home() {
             </p>
           </div>
         </section>
-        {shown.map((c) => (
-          <RegionSection key={c.id} category={c} services={servicesIn(c.id)} />
-        ))}
+        {featured.map(region)}
+        <MoreRegions categories={rest} services={services} />
+        {rest.map(region)}
       </main>
       <Footer />
     </>

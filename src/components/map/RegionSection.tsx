@@ -6,9 +6,19 @@ import { ProgressBar } from '../ProgressBar';
 import { ServiceCard } from '../card/ServiceCard';
 import { MobileTrail } from './MobileTrail';
 import { RegionMap } from './RegionMap';
+import { EmptyRegionPanel } from './EmptyRegionPanel';
 
 /** One stacked section of the page: header, island map and the card panel. */
-export function RegionSection({ category, services }: { category: Category; services: Service[] }) {
+export function RegionSection({
+  category,
+  services,
+  suggestion,
+}: {
+  category: Category;
+  services: Service[];
+  /** Where to send visitors when this region has nothing published yet. */
+  suggestion?: Category;
+}) {
   const t = useT();
   const firstOpen = services.find((s) => s.status === 'published')?.id ?? null;
   const [selectedId, setSelectedId] = useState<string | null>(firstOpen);
@@ -71,6 +81,8 @@ export function RegionSection({ category, services }: { category: Category; serv
               category={category}
               onClose={() => setSelectedId(null)}
             />
+          ) : published === 0 ? (
+            <EmptyRegionPanel count={total} suggestion={suggestion} />
           ) : (
             <div className="flex h-full min-h-[200px] flex-col justify-center gap-2.5 rounded-3xl border-2 border-dashed border-[#C9D6E3] p-7 text-muted">
               <p className="font-display text-xl font-bold text-ink">{t.hintTitle}</p>

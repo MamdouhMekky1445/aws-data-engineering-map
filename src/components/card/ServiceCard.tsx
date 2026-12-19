@@ -34,7 +34,7 @@ export function ServiceCard({
       aria-labelledby={`card-${service.id}`}
       className="flex flex-col gap-4 rounded-3xl border border-line bg-white p-6 shadow-[0_12px_32px_rgba(15,27,45,.08)]"
     >
-      <header className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3.5">
         <div
           className="flex h-12 w-12 items-center justify-center rounded-[14px]"
           style={{
@@ -66,7 +66,7 @@ export function ServiceCard({
         >
           <CloseIcon size={18} />
         </button>
-      </header>
+      </div>
 
       {service.summary && (
         <section>

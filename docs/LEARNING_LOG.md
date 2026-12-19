@@ -45,3 +45,49 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ pins are positioned by hand; with 13 services (Analytics) labels may overlap on medium screens. Stage 2 will need a collision check or per-breakpoint label sides.
 - _What could break:_ the nearest-neighbour trail can cross itself for some layouts. If it looks messy, store an explicit `trailOrder` per region.
 - _With more time:_ render the map server-side at build time (pre-rendering) so the page shows content before JavaScript loads, which also helps SEO.
+
+## Stage 2: from 1 island to 12
+
+**What we built.** All 12 regions now appear on the page, each with its own hand-drawn island shape, colour and hand-placed pins. Storage and Database come first (as in the mockup), then the "More regions" cards, which work as a table of contents, then the full maps for regions 03–12. A region with nothing published shows a "First post coming soon" panel with a Follow on LinkedIn button and a link to a region that has something to open. The top menu jumps to the first four regions and to "More".
+
+**Concepts used (in plain words).**
+
+- _A loop is a stamp._ `categories.map(c => <RegionSection … />)` stamps one section per island. A 13th island in the JSON would appear with no new code.
+- _Coordinates are seat numbers._ `{ x: 44, y: 30 }` means 44% from the left and 30% from the top. We hand-placed 70 pins.
+- _Crowding._ Long labels like "Managed Service for Apache Flink" collide, so services can have a `shortName` for the map ("Managed Flink"). "· Coming soon" now shows only on hover or keyboard focus, which keeps labels short.
+- _Bigger islands for bigger regions._ `mapHeight()` gives Analytics (13 services) more room than Cost (3).
+
+**A bug we met.** A new test failed with _"Found multiple elements with the role banner"_. Reading the error: there were two "page headers". Guess: the card used a `<header>` tag, which the testing tool counts as a page banner. Test: switch it to `<div>` and re-run only that file. It passed.
+
+**How we checked label overlaps.** A small browser script measures every label on every map at 1440, 900 and 768 px wide and reports any two that touch or any that are cut off. Pins were nudged until it reported nothing. A unit test also checks that no two pins in a region are closer than 8%.
+
+**Files touched.** `data/services.json` (positions, `shortName`), `data/categories.json` (`shortTitle`), both schemas, `src/components/map/{shapes.ts,RegionMap,RegionSection,Pin,EmptyRegionPanel}`, `src/components/overview/MoreRegions.tsx`, `src/components/layout/TopBar.tsx`, `src/pages/Home.tsx`, `src/config.ts`, `tests/{Home,positions}.test.*`.
+
+**How to verify it yourself.**
+
+1. `git pull`, then `npm run dev`.
+2. Scroll: 12 islands, each a different colour and shape.
+3. Click a card under "More regions": the page scrolls to that island.
+4. On Analytics, the right side says "First post coming soon … 13 services". Click "Explore Storage instead →".
+5. Hover a grey pin: "· Coming soon" appears.
+6. `npm test` should show 22 passed.
+
+**Quiz.**
+
+1. Why does Analytics get a taller map than Cost & Other?
+2. What is `shortName` for, and where is the full `name` still used?
+3. If you published your first Database service, what would replace the "First post coming soon" panel?
+
+<details><summary>Answers</summary>
+
+1. It has 13 services instead of 3, so the pins and labels need more room to avoid overlapping.
+2. It's a shorter label for the pin on the map. The full name is still used in the card, the screen-reader label and the mobile list.
+3. The "Pick a glowing location" hint (or the card itself, since the first published service opens by default).
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ the nearest-neighbour trail sometimes draws a long line across an island (Machine Learning). If it bothers us, store an explicit trail order per region.
+- _What could break:_ positions are tuned for English labels. Spanish names are the same (AWS names stay English), but Arabic flips the map, so Stage 4 must re-run the overlap check in RTL.
+- _With more time:_ let the admin page drag pins on the map and save `mapPosition` directly.

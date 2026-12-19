@@ -6,35 +6,87 @@
     "type": "object",
     "required": ["id", "category", "name", "icon", "status", "mapPosition"],
     "properties": {
-      "id": { "$ref": "defs.schema.json#/definitions/id" },
-      "category": { "$ref": "defs.schema.json#/definitions/id" },
-      "name": { "type": "string", "minLength": 1 },
-      "icon": { "type": "string", "minLength": 1 },
-      "status": { "enum": ["locked", "published"] },
-      "linkedinUrl": { "$ref": "defs.schema.json#/definitions/linkedinUrl" },
-      "publishDate": { "$ref": "defs.schema.json#/definitions/date" },
-      "summary": { "$ref": "defs.schema.json#/definitions/localized" },
-      "useCases": { "$ref": "defs.schema.json#/definitions/localizedList" },
-      "fact": { "$ref": "defs.schema.json#/definitions/localized" },
-      "examTip": { "$ref": "defs.schema.json#/definitions/localized" },
+      "id": {
+        "$ref": "defs.schema.json#/definitions/id"
+      },
+      "category": {
+        "$ref": "defs.schema.json#/definitions/id"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "shortName": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional shorter label for the map pin."
+      },
+      "icon": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "enum": ["locked", "published"]
+      },
+      "linkedinUrl": {
+        "$ref": "defs.schema.json#/definitions/linkedinUrl"
+      },
+      "publishDate": {
+        "$ref": "defs.schema.json#/definitions/date"
+      },
+      "summary": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
+      "useCases": {
+        "$ref": "defs.schema.json#/definitions/localizedList"
+      },
+      "fact": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
+      "examTip": {
+        "$ref": "defs.schema.json#/definitions/localized"
+      },
       "equivalents": {
         "type": "object",
         "required": ["azure", "gcp"],
-        "properties": { "azure": { "type": "string" }, "gcp": { "type": "string" } },
+        "properties": {
+          "azure": {
+            "type": "string"
+          },
+          "gcp": {
+            "type": "string"
+          }
+        },
         "additionalProperties": false
       },
       "mapPosition": {
         "type": "object",
         "required": ["x", "y"],
         "properties": {
-          "x": { "type": "number", "minimum": 0, "maximum": 100 },
-          "y": { "type": "number", "minimum": 0, "maximum": 100 }
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
         },
         "additionalProperties": false
       }
     },
     "additionalProperties": false,
-    "if": { "properties": { "status": { "const": "published" } } },
-    "then": { "required": ["linkedinUrl", "publishDate", "summary", "useCases"] }
+    "if": {
+      "properties": {
+        "status": {
+          "const": "published"
+        }
+      }
+    },
+    "then": {
+      "required": ["linkedinUrl", "publishDate", "summary", "useCases"]
+    }
   }
 }

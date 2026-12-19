@@ -7,6 +7,11 @@
       "es": "Almacenamiento",
       "ar": "التخزين"
     },
+    "shortTitle": {
+      "en": "Storage",
+      "es": "Almacenamiento",
+      "ar": "التخزين"
+    },
     "description": {
       "en": "Where data lands and lives: objects, blocks, files and backups.",
       "es": "Donde los datos llegan y viven: objetos, bloques, archivos y copias de seguridad.",
@@ -18,6 +23,11 @@
     "id": "database",
     "order": 2,
     "title": {
+      "en": "Database",
+      "es": "Bases de datos",
+      "ar": "قواعد البيانات"
+    },
+    "shortTitle": {
       "en": "Database",
       "es": "Bases de datos",
       "ar": "قواعد البيانات"
@@ -37,6 +47,11 @@
       "es": "Migración y transferencia",
       "ar": "الترحيل والنقل"
     },
+    "shortTitle": {
+      "en": "Migration",
+      "es": "Migración",
+      "ar": "الترحيل"
+    },
     "description": {
       "en": "Moving data and databases into AWS, online or by truck.",
       "es": "Mover datos y bases de datos a AWS, en línea o en camión.",
@@ -52,6 +67,11 @@
       "es": "Cómputo y contenedores",
       "ar": "الحوسبة والحاويات"
     },
+    "shortTitle": {
+      "en": "Compute",
+      "es": "Cómputo",
+      "ar": "الحوسبة"
+    },
     "description": {
       "en": "The engines that run your code: servers, functions and containers.",
       "es": "Los motores que ejecutan tu código: servidores, funciones y contenedores.",
@@ -63,6 +83,11 @@
     "id": "analytics",
     "order": 5,
     "title": {
+      "en": "Analytics",
+      "es": "Analítica",
+      "ar": "التحليلات"
+    },
+    "shortTitle": {
       "en": "Analytics",
       "es": "Analítica",
       "ar": "التحليلات"
@@ -82,6 +107,11 @@
       "es": "Integración de aplicaciones",
       "ar": "تكامل التطبيقات"
     },
+    "shortTitle": {
+      "en": "Integration",
+      "es": "Integración",
+      "ar": "التكامل"
+    },
     "description": {
       "en": "Queues, events and workflows that connect pipeline steps.",
       "es": "Colas, eventos y flujos de trabajo que conectan los pasos de un pipeline.",
@@ -96,6 +126,11 @@
       "en": "Security, Identity & Compliance",
       "es": "Seguridad, identidad y cumplimiento",
       "ar": "الأمان والهوية والامتثال"
+    },
+    "shortTitle": {
+      "en": "Security",
+      "es": "Seguridad",
+      "ar": "الأمان"
     },
     "description": {
       "en": "Who can touch which data, and how it stays encrypted and protected.",
@@ -112,6 +147,11 @@
       "es": "Redes y entrega de contenido",
       "ar": "الشبكات وتوصيل المحتوى"
     },
+    "shortTitle": {
+      "en": "Networking",
+      "es": "Redes",
+      "ar": "الشبكات"
+    },
     "description": {
       "en": "Private networks and fast, secure paths for your data.",
       "es": "Redes privadas y caminos rápidos y seguros para tus datos.",
@@ -126,6 +166,11 @@
       "en": "Management & Governance",
       "es": "Administración y gobernanza",
       "ar": "الإدارة والحوكمة"
+    },
+    "shortTitle": {
+      "en": "Management",
+      "es": "Administración",
+      "ar": "الإدارة"
     },
     "description": {
       "en": "Monitor, audit and define your infrastructure as code.",
@@ -142,6 +187,11 @@
       "es": "Machine Learning e IA",
       "ar": "تعلم الآلة والذكاء الاصطناعي"
     },
+    "shortTitle": {
+      "en": "ML & AI",
+      "es": "ML e IA",
+      "ar": "تعلم الآلة"
+    },
     "description": {
       "en": "Where prepared data becomes models, features and AI apps.",
       "es": "Donde los datos preparados se convierten en modelos, features y apps de IA.",
@@ -155,6 +205,11 @@
     "title": {
       "en": "Developer Tools",
       "es": "Herramientas para desarrolladores",
+      "ar": "أدوات المطورين"
+    },
+    "shortTitle": {
+      "en": "Dev Tools",
+      "es": "Herramientas",
       "ar": "أدوات المطورين"
     },
     "description": {
@@ -171,6 +226,11 @@
       "en": "Cost & Other",
       "es": "Costos y otros",
       "ar": "التكلفة وأخرى"
+    },
+    "shortTitle": {
+      "en": "Cost",
+      "es": "Costos",
+      "ar": "التكلفة"
     },
     "description": {
       "en": "Keep the bill under control, and expose data through APIs.",

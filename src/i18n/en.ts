@@ -22,6 +22,15 @@ export const en = {
   disclaimer:
     'Not affiliated with or endorsed by Amazon Web Services. AWS and service names are trademarks of Amazon.com, Inc.',
   categoriesNav: 'Categories',
+  more: 'More regions',
+  moreNav: 'More',
+  emptyTitle: 'First post coming soon',
+  emptyBody: (n: number) =>
+    `This region has ${n} services to explore. Each one unlocks here when its LinkedIn post goes live.`,
+  follow: 'Follow on LinkedIn to get notified',
+  exploreInstead: (region: string) => `Explore ${region} instead →`,
+  regionCount: (n: number, total: number) => `${n} / ${total}`,
+  jumpTo: (region: string) => `Jump to ${region}`,
 };
 
 export type UiStrings = typeof en;

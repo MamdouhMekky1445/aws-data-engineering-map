@@ -37,7 +37,7 @@ export function Pin({
 
   return (
     <div
-      className="absolute -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
+      className="group absolute hover:z-10 focus-within:z-10 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
       style={{ insetInlineStart: `${x}%`, top: `${y}%` }}
     >
       {locked ? (
@@ -80,8 +80,10 @@ export function Pin({
             : 'bg-white text-[13px] font-bold text-ink shadow-[0_2px_6px_rgba(15,27,45,.08)]'
         }`}
       >
-        {service.name}
-        {locked && ` · ${t.soon}`}
+        {service.shortName ?? service.name}
+        {locked && (
+          <span className="hidden group-focus-within:inline group-hover:inline"> · {t.soon}</span>
+        )}
       </span>
     </div>
   );

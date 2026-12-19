@@ -13,6 +13,8 @@ export interface Category {
   id: string;
   order: number;
   title: Localized;
+  /** Short label for the top menu, e.g. "Migration". */
+  shortTitle?: Localized;
   description: Localized;
   /** Accent color; island tints are mixed from it in CSS. */
   color: string;
@@ -22,6 +24,8 @@ export interface Service {
   id: string;
   category: string;
   name: string; // AWS names stay in English in every language
+  /** Optional shorter label for the map pin, e.g. "Managed Flink". */
+  shortName?: string;
   icon: string;
   status: ServiceStatus;
   linkedinUrl?: string;
