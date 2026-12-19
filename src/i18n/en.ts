@@ -46,10 +46,15 @@ export const en = {
   emptyBody: (n: number) =>
     `This region has ${n} services to explore. Each one unlocks here when its LinkedIn post goes live.`,
   follow: 'Follow on LinkedIn to get notified',
-  exploreInstead: (region: string) => `Explore ${region} instead →`,
+  exploreInstead: (region: string) => `Explore ${region} instead\u00A0→`,
   regionCount: (n: number, total: number) => `${n} / ${total}`,
   jumpTo: (region: string) => `Jump to ${region}`,
   language: 'Language',
+  menu: 'Menu',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  allRegions: 'All regions',
+  siteShort: 'AWS Data Map',
 };
 
 export type UiStrings = typeof en;

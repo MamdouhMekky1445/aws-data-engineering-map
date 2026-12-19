@@ -26,6 +26,11 @@ export const LockIcon = (p: { size?: number }) => (
     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
   </Svg>
 );
+export const MenuIcon = (p: { size?: number }) => (
+  <Svg {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
 export const CloseIcon = (p: { size?: number }) => (
   <Svg {...p}>
     <path d="M6 6l12 12M18 6L6 18" />

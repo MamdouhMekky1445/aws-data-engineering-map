@@ -37,13 +37,45 @@ describe('Home page with all regions', () => {
     ).toBeInTheDocument();
     expect(within(analytics).getByText(/13 services to explore/)).toBeInTheDocument();
     expect(
-      within(analytics).getByRole('link', { name: 'Explore Storage instead →' }),
+      within(analytics).getByRole('link', { name: 'Explore Storage instead\u00A0→' }),
     ).toHaveAttribute('href', '#storage');
   });
 
   it('does not suggest a region to itself', () => {
     render(<Home />);
     const storage = document.getElementById('storage')!;
-    expect(within(storage).queryByText(/instead →/)).toBeNull();
+    expect(within(storage).queryByText(/instead/)).toBeNull();
+  });
+});
+
+describe('phone menu', () => {
+  it('opens a hamburger menu with every region, and closes with Escape', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event');
+    const user = userEvent.setup();
+    render(<Home />);
+    const burger = screen.getByRole('button', { name: 'Open menu' });
+    expect(burger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(burger);
+    expect(burger).toHaveAttribute('aria-expanded', 'true');
+    expect(burger).toHaveAccessibleName('Close menu');
+    const menu = screen.getByRole('navigation', { name: 'All regions' });
+    const links = within(menu).getAllByRole('link');
+    expect(links).toHaveLength(12);
+    expect(links[11]).toHaveAttribute('href', '#cost');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('navigation', { name: 'All regions' })).toBeNull();
+    expect(document.activeElement).toBe(burger);
+  });
+
+  it('closes the menu after choosing a region', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event');
+    const user = userEvent.setup();
+    render(<Home />);
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    const menu = screen.getByRole('navigation', { name: 'All regions' });
+    await user.click(within(menu).getByRole('link', { name: /Analytics/ }));
+    expect(screen.queryByRole('navigation', { name: 'All regions' })).toBeNull();
   });
 });

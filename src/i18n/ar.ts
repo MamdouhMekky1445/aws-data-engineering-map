@@ -50,8 +50,13 @@ export const ar: UiStrings = {
   emptyBody: (n) =>
     `تضم هذه المنطقة ${n} خدمات للاستكشاف. تُفتح كل خدمة هنا عند نشر منشورها على LinkedIn.`,
   follow: 'تابعني على LinkedIn ليصلك الجديد',
-  exploreInstead: (region) => `استكشف ${region} بدلًا من ذلك ←`,
+  exploreInstead: (region) => `استكشف ${region} بدلًا من ذلك\u00A0←`,
   regionCount: (n, total) => `${n} / ${total}`,
   jumpTo: (region) => `انتقل إلى ${region}`,
   language: 'اللغة',
+  menu: 'القائمة',
+  openMenu: 'افتح القائمة',
+  closeMenu: 'أغلق القائمة',
+  allRegions: 'كل المناطق',
+  siteShort: 'خريطة بيانات AWS',
 };

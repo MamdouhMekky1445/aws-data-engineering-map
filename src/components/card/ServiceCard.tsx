@@ -113,7 +113,7 @@ export function ServiceCard({
           href={service.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-12 items-center justify-center rounded-xl bg-linkedin font-semibold text-white no-underline hover:bg-[#08539e]"
+          className="flex min-h-12 items-center justify-center rounded-xl bg-linkedin px-5 py-3 text-center leading-snug font-semibold text-white no-underline hover:bg-[#08539e]"
         >
           {t.read}
         </a>
@@ -125,7 +125,7 @@ export function ServiceCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.awsDocsLabel(service.name)}
-          className="-mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line font-semibold text-ink no-underline hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
+          className="-mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-5 py-2.5 text-center border-line font-semibold text-ink no-underline hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
         >
           {t.awsDocs}
           <span aria-hidden="true" className="text-muted">

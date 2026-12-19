@@ -194,3 +194,19 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ a new string added only to `en.ts` would break the build. That's on purpose, but it means every new feature needs three translations (or a deliberate English copy) before it ships.
 - _What could break:_ `?lang=` pages share one URL path, so search engines treat them as one page. Separate paths (`/es/`, `/ar/`) with pre-rendered HTML would rank better.
 - _With more time:_ have a native speaker review every Arabic and Spanish string, and run the label-overlap check in CI for all three languages.
+
+### Stage 4 follow-up: phone menu and button spacing (your feedback)
+
+**What changed.**
+
+- _Phone header:_ one slim row that stays at the top while you scroll. It shows a short name ("AWS Data Map"), the overall progress pill (2 / 86) and a **hamburger button** (☰).
+- _Hamburger menu:_ opens a panel with the language switch, the progress bar and **all 12 regions**, each with its colour, number and "0 / 8" count. Tapping a region scrolls there and closes the menu. Escape also closes it, and focus goes back to the button for keyboard users.
+- _Cramped buttons:_ the "Follow on LinkedIn" and LinkedIn/AWS docs buttons now have inner padding and can wrap onto two lines, so longer Spanish text ("Sígueme en LinkedIn para enterarte") has room. The "→" arrow is glued to the last word with a non-breaking space, so it never sits alone on a line.
+
+**Concepts.**
+
+- _`aria-expanded` and `aria-controls`_ tell screen readers whether the menu is open and which panel the button controls.
+- _Focus management:_ when a menu opens, move focus into it. When it closes, put focus back on the button, so keyboard users don't get lost.
+- _Responsive "show/hide" pairs:_ `md:hidden` (phones only) and `hidden md:flex` (wide screens only) let one component draw two layouts.
+
+**Check it yourself.** Make the window narrow (or press F12 → phone icon). Scroll down: the slim bar stays. Tap ☰, pick "Analytics": the menu closes and the page jumps there. Switch to ES and look at an empty region's LinkedIn button. `npm test` → 38 passed.

@@ -48,8 +48,13 @@ export const es: UiStrings = {
   emptyBody: (n) =>
     `Esta región tiene ${n} servicios por explorar. Cada uno se desbloquea aquí cuando se publica su post en LinkedIn.`,
   follow: 'Sígueme en LinkedIn para enterarte',
-  exploreInstead: (region) => `Explora ${region} mientras tanto →`,
+  exploreInstead: (region) => `Explora ${region} mientras tanto\u00A0→`,
   regionCount: (n, total) => `${n} / ${total}`,
   jumpTo: (region) => `Ir a ${region}`,
   language: 'Idioma',
+  menu: 'Menú',
+  openMenu: 'Abrir menú',
+  closeMenu: 'Cerrar menú',
+  allRegions: 'Todas las regiones',
+  siteShort: 'Mapa de datos AWS',
 };

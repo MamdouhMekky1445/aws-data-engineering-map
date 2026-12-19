@@ -33,14 +33,14 @@ export function EmptyRegionPanel({
         href={owner.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex min-h-12 items-center justify-center rounded-xl bg-linkedin font-semibold text-white no-underline hover:bg-[#08539e]"
+        className="flex min-h-12 items-center justify-center rounded-xl bg-linkedin px-5 py-3 text-center leading-snug font-semibold text-white no-underline hover:bg-[#08539e]"
       >
         {t.follow}
       </a>
       {suggestion && (
         <a
           href={`#${suggestion.id}`}
-          className="text-center text-sm font-semibold text-[#0E7C6B] no-underline hover:underline"
+          className="py-1 text-center text-sm leading-snug font-semibold text-[#0E7C6B] no-underline hover:underline"
         >
           {t.exploreInstead(pick(suggestion.title))}
         </a>
