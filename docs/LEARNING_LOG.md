@@ -270,3 +270,11 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 **Reusing the focus fix.** Instead of remembering one specific button, the region now remembers _whichever element opened the quiz_ (`document.activeElement` at the moment of the click), and focus goes back there when the pop-up closes.
 
 **Check it yourself.** Open the S3 card → **Quiz me on Amazon S3** → 2 questions. Open EBS → 1 question. `npm test` → 50 passed.
+
+### Follow-up: calmer card bottom
+
+**Analogy:** a shop window has one big "Buy" sign; everything else is a small label. The card had three equally loud buttons, so nothing stood out.
+
+- One primary button only: **Read the full post on LinkedIn**, placed right before the feedback question (read first, then react).
+- AWS docs and Quiz me became small outline buttons, side by side in a 2-column grid.
+- Arrows are glued to their words with a non-breaking space (`\u00A0`) so they never wrap alone; the Spanish label was shortened to "Practicar (n)".

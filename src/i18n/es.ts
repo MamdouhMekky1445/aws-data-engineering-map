@@ -16,7 +16,7 @@ export const es: UiStrings = {
   when: 'Cuándo usarlo',
   fact: '¿Sabías que?',
   tip: 'Consejo para el examen',
-  read: 'Lee el post completo en LinkedIn →',
+  read: 'Lee el post completo en LinkedIn\u00A0→',
   hintTitle: 'Elige una ubicación iluminada',
   hint: 'Abre su tarjeta para ver un resumen y el enlace al post completo. Las ubicaciones grises se desbloquean con cada nuevo post.',
   mapLabel: (region) => `Mapa de ${region}`,
@@ -86,4 +86,7 @@ export const es: UiStrings = {
   quizService: (name) => `Ponme a prueba en ${name}`,
   quizServiceSoon: 'Quiz de este servicio próximamente',
   questionCount: (n) => (n === 1 ? '1 pregunta' : `${Math.min(n, 10)} preguntas`),
+  awsDocsShort: 'Docs de AWS',
+  quizMeShort: (n) => `Practicar (${Math.min(n, 10)})`,
+  quizSoonShort: 'Quiz pronto',
 };

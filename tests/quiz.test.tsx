@@ -153,7 +153,8 @@ describe('single-service quiz', () => {
     const user = userEvent.setup();
     render(<RegionSection category={storage} services={servicesIn('storage')} />);
     const button = screen.getByRole('button', { name: /Quiz me on Amazon S3/ });
-    expect(button).toHaveTextContent('2 questions');
+    expect(button).toHaveTextContent('Quiz me (2)');
+    expect(button).toHaveAccessibleName('Quiz me on Amazon S3, 2 questions');
     await user.click(button);
     const dialog = await screen.findByRole('dialog', { name: 'Test yourself: Amazon S3' });
     expect(within(dialog).getByText(/Question 1 of 2/)).toBeInTheDocument();

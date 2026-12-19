@@ -18,7 +18,7 @@ export const ar: UiStrings = {
   when: 'متى تستخدمها',
   fact: 'هل تعلم؟',
   tip: 'نصيحة للاختبار',
-  read: 'اقرأ المنشور كاملًا على LinkedIn ←',
+  read: 'اقرأ المنشور كاملًا على LinkedIn\u00A0←',
   hintTitle: 'اختر موقعًا مضيئًا',
   hint: 'افتح بطاقته لملخص سريع ورابط المنشور الكامل. المواقع الرمادية تُفتح مع نشر منشورات جديدة.',
   mapLabel: (region) => `خريطة ${region}`,
@@ -88,4 +88,7 @@ export const ar: UiStrings = {
   quizService: (name) => `اختبرني في ${name}`,
   quizServiceSoon: 'اختبار هذه الخدمة قريبًا',
   questionCount: (n) => (n === 1 ? 'سؤال واحد' : `${Math.min(n, 10)} أسئلة`),
+  awsDocsShort: 'توثيق AWS',
+  quizMeShort: (n) => `اختبرني (${Math.min(n, 10)})`,
+  quizSoonShort: 'الاختبار قريبًا',
 };

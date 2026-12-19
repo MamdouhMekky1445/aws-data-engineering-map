@@ -113,6 +113,62 @@ export function ServiceCard({
 
       <CloudEquivalents equivalents={service.equivalents} />
 
+      {/* Secondary actions side by side, then the one primary action right before feedback. */}
+      {(service.docsUrl || onQuiz) && (
+        <div className="grid grid-cols-2 gap-2">
+          {service.docsUrl && (
+            <a
+              href={service.docsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.awsDocsLabel(service.name)}
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line px-3 py-2 text-center text-sm font-semibold text-ink no-underline hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
+            >
+              {t.awsDocsShort}
+              <span aria-hidden="true" className="text-muted">
+                ↗
+              </span>
+            </a>
+          )}
+          {onQuiz &&
+            (quizCount > 0 ? (
+              <button
+                type="button"
+                onClick={onQuiz}
+                aria-label={`${t.quizService(service.name)}, ${t.questionCount(quizCount)}`}
+                className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line px-3 py-2 text-center text-sm font-semibold text-ink hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  style={{ color: 'var(--region)' }}
+                >
+                  <path d="M9 11l3 3 8-8" />
+                  <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+                </svg>
+                {t.quizMeShort(quizCount)}
+              </button>
+            ) : (
+              <button
+                type="button"
+                aria-disabled="true"
+                aria-label={t.quizServiceSoon}
+                className="flex min-h-11 cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C9D6E3] bg-[#EEF1F5] px-3 py-2 text-center text-sm font-semibold text-[#5A6780]"
+              >
+                <LockIcon size={14} />
+                {t.quizSoonShort}
+              </button>
+            ))}
+        </div>
+      )}
+
       {service.linkedinUrl && (
         <a
           href={service.linkedinUrl}
@@ -123,60 +179,6 @@ export function ServiceCard({
           {t.read}
         </a>
       )}
-
-      {service.docsUrl && (
-        <a
-          href={service.docsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t.awsDocsLabel(service.name)}
-          className="-mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-5 py-2.5 text-center border-line font-semibold text-ink no-underline hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
-        >
-          {t.awsDocs}
-          <span aria-hidden="true" className="text-muted">
-            ↗
-          </span>
-        </a>
-      )}
-
-      {onQuiz &&
-        (quizCount > 0 ? (
-          <button
-            type="button"
-            onClick={onQuiz}
-            className="-mt-2 flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-center font-semibold text-white hover:bg-[#1c2c45]"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 11l3 3 8-8" />
-              <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
-            </svg>
-            <span>
-              {t.quizService(service.name)}{' '}
-              <span className="font-normal whitespace-nowrap opacity-75">
-                · {t.questionCount(quizCount)}
-              </span>
-            </span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            aria-disabled="true"
-            className="-mt-2 flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-dashed border-[#C9D6E3] bg-[#EEF1F5] px-5 py-2.5 text-center text-sm font-semibold text-[#5A6780]"
-          >
-            <LockIcon size={15} />
-            {t.quizServiceSoon}
-          </button>
-        ))}
 
       {/* key: a fresh box (empty whiteboard) for each service */}
       <FeedbackBox key={service.id} targetId={service.id} />

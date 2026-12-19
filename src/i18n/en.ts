@@ -14,7 +14,7 @@ export const en = {
   when: 'When to use it',
   fact: 'Did you know?',
   tip: 'Exam tip',
-  read: 'Read the full post on LinkedIn →',
+  read: 'Read the full post on LinkedIn\u00A0→',
   hintTitle: 'Pick a glowing location',
   hint: 'Open its card for a quick summary and the link to the full post. Grey locations unlock as new posts are published.',
   mapLabel: (region: string) => `${region} map`,
@@ -84,6 +84,9 @@ export const en = {
   quizService: (name: string) => `Quiz me on ${name}`,
   quizServiceSoon: 'Quiz for this service coming soon',
   questionCount: (n: number) => (n === 1 ? '1 question' : `${Math.min(n, 10)} questions`),
+  awsDocsShort: 'AWS docs',
+  quizMeShort: (n: number) => `Quiz me (${Math.min(n, 10)})`,
+  quizSoonShort: 'Quiz soon',
 };
 
 export type UiStrings = typeof en;
