@@ -1,7 +1,8 @@
 import type { Category } from '../../types';
-import { pick, useT } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { MapIcon } from '../icons';
 import { ProgressBar } from '../ProgressBar';
+import { LanguageSwitch } from './LanguageSwitch';
 
 // The menu shows the first few regions by name, then "More" jumps to the overview
 // cards, as in the mockup. Projects joins the menu in Stage 6.
@@ -16,7 +17,7 @@ export function TopBar({
   published: number;
   total: number;
 }) {
-  const t = useT();
+  const { t, pick } = useI18n();
   const links = [
     ...categories
       .slice(0, MENU_REGIONS)
@@ -24,7 +25,7 @@ export function TopBar({
     { href: '#more', label: t.moreNav },
   ];
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
+    <header className="relative top-0 z-20 sm:sticky border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-5 gap-y-3 px-5 py-3.5 sm:px-8">
         <a href="#top" className="flex items-center gap-3 text-ink no-underline">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-[#5EE0C8]">
@@ -32,7 +33,10 @@ export function TopBar({
           </span>
           <span className="font-display text-lg font-bold">{t.site}</span>
         </a>
-        <nav aria-label={t.categoriesNav} className="flex flex-[1_1_400px] flex-wrap gap-1.5">
+        <nav
+          aria-label={t.categoriesNav}
+          className="-mx-1 flex flex-[1_1_400px] gap-1.5 overflow-x-auto px-1 pb-1 whitespace-nowrap sm:flex-wrap sm:overflow-visible sm:pb-0"
+        >
           {links.map((l) => (
             <a
               key={l.href}
@@ -53,6 +57,7 @@ export function TopBar({
           />
           <span className="text-[13px] text-muted">{t.unlocked}</span>
         </div>
+        <LanguageSwitch />
       </div>
     </header>
   );

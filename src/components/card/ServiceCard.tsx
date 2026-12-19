@@ -1,13 +1,13 @@
 import type { Category, Service } from '../../types';
-import { lang, pick, pickList, useT } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { CloseIcon, ServiceIcon } from '../icons';
 import { CloudEquivalents } from './CloudEquivalents';
 import { FeedbackBox } from './FeedbackBox';
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: string): string {
   // Parse as a calendar date (no time zone shift), then format for the visitor's language.
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang, {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale, {
     dateStyle: 'medium',
     timeZone: 'UTC',
   });
@@ -28,7 +28,7 @@ export function ServiceCard({
   category: Category;
   onClose: () => void;
 }) {
-  const t = useT();
+  const { t, pick, pickList, locale } = useI18n();
   const uses = pickList(service.useCases);
   return (
     <article
@@ -54,7 +54,7 @@ export function ServiceCard({
             {service.publishDate && (
               <>
                 {' '}
-                · {t.published} {formatDate(service.publishDate)}
+                · {t.published} {formatDate(service.publishDate, locale)}
               </>
             )}
           </p>

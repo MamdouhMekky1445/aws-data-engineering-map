@@ -17,7 +17,9 @@ export function ProgressBar({
     <div className="flex items-center gap-2.5">
       <span className="text-sm text-muted">
         <b className="text-ink">
-          {value} / {total}
+          <bdi dir="ltr">
+            {value} / {total}
+          </bdi>
         </b>
       </span>
       <div

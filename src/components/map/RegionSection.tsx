@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import type { Category, Service } from '../../types';
-import { pick, useT } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { progress } from '../../lib/data';
 import { ProgressBar } from '../ProgressBar';
 import { ServiceCard } from '../card/ServiceCard';
@@ -19,7 +19,7 @@ export function RegionSection({
   /** Where to send visitors when this region has nothing published yet. */
   suggestion?: Category;
 }) {
-  const t = useT();
+  const { t, pick } = useI18n();
   const firstOpen = services.find((s) => s.status === 'published')?.id ?? null;
   const [selectedId, setSelectedId] = useState<string | null>(firstOpen);
   const selected = services.find((s) => s.id === selectedId && s.status === 'published');

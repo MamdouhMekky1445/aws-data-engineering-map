@@ -1,5 +1,5 @@
 import type { Category, Service } from '../../types';
-import { pick, useT } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { progress, servicesIn } from '../../lib/data';
 
 /** Overview cards: a table of contents that scrolls to each region's full map. */
@@ -10,7 +10,7 @@ export function MoreRegions({
   categories: Category[];
   services: Service[];
 }) {
-  const t = useT();
+  const { t, pick } = useI18n();
   return (
     <section
       id="more"
@@ -42,7 +42,7 @@ export function MoreRegions({
                 </span>
                 <span className="font-display text-[17px] font-bold">{pick(c.title)}</span>
                 <span className="text-[13px] text-muted">
-                  {t.regionCount(published, total)}
+                  <bdi dir="ltr">{t.regionCount(published, total)}</bdi>
                   {published === 0 && ` · ${t.soon}`}
                 </span>
               </a>

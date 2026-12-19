@@ -1,23 +1,15 @@
-import type { Lang, Localized, LocalizedList } from '../types';
-import { en, type UiStrings } from './en';
+import { useContext } from 'react';
+import { I18nContext } from './context';
 
-// Stage 1 is English only. Stage 4 adds a LanguageProvider, es.ts and ar.ts,
-// and these helpers keep working unchanged.
+export { pick, pickList, dictionaries } from './context';
+export { LANGS, detectLang, localeFor } from './detect';
 
-export const lang: Lang = 'en';
-
-export function useT(): UiStrings {
-  return en;
+/** Everything a component needs: t (UI words), pick (content fields), lang, dir, setLang. */
+export function useI18n() {
+  return useContext(I18nContext);
 }
 
-/** Picks the visitor's language from a content field, falling back to English. */
-export function pick(field: Localized | undefined, l: Lang = lang): string {
-  if (!field) return '';
-  return field[l]?.trim() ? (field[l] as string) : field.en;
-}
-
-export function pickList(field: LocalizedList | undefined, l: Lang = lang): string[] {
-  if (!field) return [];
-  const list = field[l];
-  return list && list.length ? list : field.en;
+/** Shortcut for components that only need UI words. */
+export function useT() {
+  return useContext(I18nContext).t;
 }

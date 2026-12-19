@@ -49,6 +49,7 @@ export const en = {
   exploreInstead: (region: string) => `Explore ${region} instead →`,
   regionCount: (n: number, total: number) => `${n} / ${total}`,
   jumpTo: (region: string) => `Jump to ${region}`,
+  language: 'Language',
 };
 
 export type UiStrings = typeof en;

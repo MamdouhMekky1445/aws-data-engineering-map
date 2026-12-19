@@ -142,3 +142,55 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ docs URLs change over time. A scheduled CI job that checks every link once a week would catch broken ones.
 - _What could break:_ "one vote per service per browser" is only a courtesy. Someone can clear storage and vote again. Real limits must live on the server (Stage 8).
 - _With more time:_ animate the switch from buttons to the thank-you, and send the feedback in the background so the visitor never waits.
+
+## Stage 4: three languages (English, Español, عربي)
+
+**What we built.** An EN / ES / عربي switch in the top bar changes every word on the page and every content field. Arabic turns the whole page into a mirror image: right-to-left text, the menu on the right, the card on the left, and the islands flipped. The choice is remembered, can come from the address bar (`?lang=ar`), and otherwise follows the browser's language. AWS, Azure and Google service names stay in English. Search engines get `hreflang` links for each language.
+
+**Concepts used (in plain words).**
+
+- _One dictionary per language._ `src/i18n/en.ts`, `es.ts`, `ar.ts` all have the same nicknames (`send`, `helpQ`…). TypeScript refuses to build if Spanish or Arabic is missing a key, because each one is typed as `UiStrings`.
+- _A master switch (React context)._ `LanguageProvider` holds the current language. Every component asks `useI18n()` for `t` (UI words) and `pick` (content in the current language).
+- _Fall back to English._ `pick()` shows English when a translation is missing or blank, so visitors never see an empty box.
+- _Right to left._ `<html dir="rtl">` flips most of the layout. That's why the code uses `start`/`end` (and `insetInlineStart`) instead of `left`/`right`: they flip by themselves.
+- _Western digits in Arabic (your choice)._ Dates use the locale `ar-u-nu-latn` ("Arabic, with Latin numbers"), so they show 2026, not ٢٠٢٦.
+- _No flash._ A tiny script in `index.html` sets the language and direction before the page paints, so Arabic visitors don't see the page jump from left-to-right.
+
+**Bugs we met (and how we found them).**
+
+1. _The Arabic page could scroll sideways._ A script listed every element sticking out of the page and found the hidden spam-trap field, which was pushed 9999px to the left. In a right-to-left page that side can scroll. Fix: make the trap a zero-size invisible box inside the form.
+2. _"86 / 2" instead of "2 / 86"._ In Arabic the browser's right-to-left rule flipped the order of the numbers around the slash. Fix: wrap counters in `<bdi dir="ltr">`, a "left-to-right island" inside right-to-left text. A test now checks it.
+3. _The phone header took a quarter of the screen._ The region menu now scrolls sideways on one line, and the header only sticks to the top on wider screens. The "›" arrow also flips in Arabic.
+4. _A command that never finished (my mistake)._ A stray `cat >> /dev/null` waited forever for typing that never came. Lesson: when a command hangs with no output, look for something waiting for input.
+
+**Files touched.** `src/i18n/{en,es,ar,detect,context,index}.ts`, `src/i18n/LanguageProvider.tsx`, `src/components/layout/{LanguageSwitch,TopBar}.tsx`, every component that shows text, `src/main.tsx`, `index.html`, `tests/i18n.test.tsx`.
+
+**How to verify it yourself.**
+
+1. `git pull`, `npm run dev`.
+2. Click عربي: the page mirrors, the islands flip, and the address bar shows `?lang=ar`. Reload: still Arabic.
+3. Check that the counters read "2 / 86" and "2 / 6" and the S3 date has Western digits.
+4. Click ES, then EN. Open `http://localhost:5173/?lang=es` in a new tab: it opens in Spanish.
+5. In Arabic, press Tab to a pin and use the arrow keys: right and left follow the mirrored map.
+6. `npm test` should show 36 passed.
+7. Please review the Arabic wording in `src/i18n/ar.ts` and tell me anything that sounds unnatural.
+
+**Quiz.**
+
+1. Why do we write `start` and `end` in the code instead of `left` and `right`?
+2. What does `<bdi dir="ltr">` fix?
+3. Someone shares `…/?lang=es` with a visitor whose browser is in Arabic. Which language opens, and why?
+
+<details><summary>Answers</summary>
+
+1. They follow the reading direction, so the same code works for English (left to right) and Arabic (right to left) without extra rules.
+2. It keeps a small piece of left-to-right content, like "2 / 86", in its own order inside Arabic text, so it doesn't turn into "86 / 2".
+3. Spanish. The address bar comes first in the order (address bar → memory → browser → English), so shared links always open as intended.
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ a new string added only to `en.ts` would break the build. That's on purpose, but it means every new feature needs three translations (or a deliberate English copy) before it ships.
+- _What could break:_ `?lang=` pages share one URL path, so search engines treat them as one page. Separate paths (`/es/`, `/ar/`) with pre-rendered HTML would rank better.
+- _With more time:_ have a native speaker review every Arabic and Spanish string, and run the label-overlap check in CI for all three languages.

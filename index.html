@@ -3,10 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the language and direction before the page paints, so Arabic
+      // visitors don't see a left-to-right flash. LanguageProvider takes over after.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('lang');
+          var l = q || JSON.parse(localStorage.getItem('awsmap:lang') || 'null');
+          if (l === 'ar' || l === 'es') {
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>AWS Services for Data Engineers · interactive DEA-C01 revision map</title>
     <meta
       name="description"
       content="86 AWS data services on one interactive map, with Azure and Google Cloud equivalents. A new one unlocks with every post."
+    />
+    <!-- One URL per language, so search engines can show the right one. -->
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://mamdouhmekky1445.github.io/aws-data-engineering-map/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://mamdouhmekky1445.github.io/aws-data-engineering-map/?lang=es"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://mamdouhmekky1445.github.io/aws-data-engineering-map/?lang=ar"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://mamdouhmekky1445.github.io/aws-data-engineering-map/"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

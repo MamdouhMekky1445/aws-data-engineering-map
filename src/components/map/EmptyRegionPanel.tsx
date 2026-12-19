@@ -1,4 +1,4 @@
-import { useT, pick } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { owner } from '../../config';
 import type { Category } from '../../types';
 import { MapIcon } from '../icons';
@@ -15,7 +15,7 @@ export function EmptyRegionPanel({
   count: number;
   suggestion: Category | undefined;
 }) {
-  const t = useT();
+  const { t, pick } = useI18n();
   return (
     <div className="flex h-full flex-col justify-center gap-3.5 rounded-3xl border border-line bg-white p-7">
       <div

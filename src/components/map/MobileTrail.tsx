@@ -46,7 +46,16 @@ export function MobileTrail({
               <span
                 className={`text-sm ${locked ? 'text-muted' : 'font-semibold text-[color-mix(in_srgb,var(--region)_70%,black)]'}`}
               >
-                {locked ? t.soon : `${t.openCard} ›`}
+                {locked ? (
+                  t.soon
+                ) : (
+                  <>
+                    {t.openCard}{' '}
+                    <span aria-hidden="true" className="inline-block rtl:rotate-180">
+                      ›
+                    </span>
+                  </>
+                )}
               </span>
             </button>
           </li>

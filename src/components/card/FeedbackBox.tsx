@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { lang, useT } from '../../i18n';
+import { useI18n } from '../../i18n';
 import {
   alreadySent,
   COMMENT_MAX,
@@ -17,7 +17,7 @@ type Status = 'idle' | 'sending' | 'error';
  * buttons stay hidden for this service on this browser.
  */
 export function FeedbackBox({ targetId }: { targetId: string }) {
-  const t = useT();
+  const { t, lang } = useI18n();
   const id = useId();
   const [done, setDone] = useState(() => alreadySent(targetId));
   const [vote, setVote] = useState<'yes' | 'no' | null>(null);
@@ -65,7 +65,7 @@ export function FeedbackBox({ targetId }: { targetId: string }) {
     <form
       onSubmit={onSubmit}
       aria-labelledby={`${id}-q`}
-      className="flex flex-col gap-2.5 border-t border-line pt-4"
+      className="relative flex flex-col gap-2.5 border-t border-line pt-4"
     >
       <p id={`${id}-q`} className="text-[15px] font-semibold">
         {t.helpQ}
@@ -145,7 +145,10 @@ export function FeedbackBox({ targetId }: { targetId: string }) {
       </p>
 
       {/* Honeypot: hidden from people and screen readers, tempting for robots. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute start-0 h-0 w-0 overflow-hidden opacity-0"
+      >
         <label htmlFor={`${id}-w`}>{t.honeypot}</label>
         <input
           id={`${id}-w`}
