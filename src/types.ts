@@ -7,6 +7,12 @@ export type Lang = 'en' | 'es' | 'ar';
 export type Localized = { en: string; es?: string; ar?: string };
 export type LocalizedList = { en: string[]; es?: string[]; ar?: string[] };
 
+/** A similar service in another cloud, with an optional link to its official docs. */
+export interface Equivalent {
+  name: string;
+  url?: string;
+}
+
 export type ServiceStatus = 'locked' | 'published';
 
 export interface Category {
@@ -34,7 +40,8 @@ export interface Service {
   useCases?: LocalizedList;
   fact?: Localized;
   examTip?: Localized;
-  equivalents?: { azure: string; gcp: string };
+  /** Closest Azure / Google Cloud service; a missing side shows "—". */
+  equivalents?: { azure?: Equivalent; gcp?: Equivalent };
   /** Percent of the region's map box, 0–100 on both axes. */
   mapPosition: { x: number; y: number };
 }

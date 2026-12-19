@@ -36,6 +36,16 @@
         "en": "Know the storage classes, lifecycle rules, and SSE-S3 vs SSE-KMS vs SSE-C.",
         "es": "Conoce las clases de almacenamiento, las reglas de ciclo de vida y SSE-S3 vs SSE-KMS vs SSE-C.",
         "ar": "اعرف فئات التخزين وقواعد دورة الحياة والفرق بين SSE-S3 وSSE-KMS وSSE-C."
+      },
+      "equivalents": {
+        "azure": {
+          "name": "Azure Blob Storage",
+          "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/"
+        },
+        "gcp": {
+          "name": "Cloud Storage",
+          "url": "https://docs.cloud.google.com/storage/docs"
+        }
       }
     },
     "ebs": {
@@ -73,6 +83,16 @@
         "en": "An EBS volume lives in one Availability Zone; move it with a snapshot.",
         "es": "Un volumen EBS vive en una sola zona de disponibilidad; muévelo con un snapshot.",
         "ar": "يعيش قرص EBS في منطقة توفر واحدة؛ انقله عبر لقطة."
+      },
+      "equivalents": {
+        "azure": {
+          "name": "Azure Managed Disks",
+          "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview"
+        },
+        "gcp": {
+          "name": "Persistent Disk",
+          "url": "https://docs.cloud.google.com/compute/docs/disks/persistent-disks"
+        }
       }
     }
   }

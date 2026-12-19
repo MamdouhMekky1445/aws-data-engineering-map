@@ -1,6 +1,8 @@
 import type { Category, Service } from '../../types';
 import { lang, pick, pickList, useT } from '../../i18n';
 import { CloseIcon, ServiceIcon } from '../icons';
+import { CloudEquivalents } from './CloudEquivalents';
+import { FeedbackBox } from './FeedbackBox';
 
 function formatDate(iso: string): string {
   // Parse as a calendar date (no time zone shift), then format for the visitor's language.
@@ -15,8 +17,7 @@ const label =
   'mb-1.5 text-xs font-bold uppercase tracking-[.06em] text-[color-mix(in_srgb,var(--region)_70%,black)]';
 
 /**
- * The preview card for a published service. Stage 3 adds "Similar in other clouds"
- * and the feedback box; Stage 4 switches the language.
+ * The preview card for a published service. Stage 4 switches the language.
  */
 export function ServiceCard({
   service,
@@ -105,6 +106,8 @@ export function ServiceCard({
         </section>
       )}
 
+      <CloudEquivalents equivalents={service.equivalents} />
+
       {service.linkedinUrl && (
         <a
           href={service.linkedinUrl}
@@ -115,6 +118,9 @@ export function ServiceCard({
           {t.read}
         </a>
       )}
+
+      {/* key: a fresh box (empty whiteboard) for each service */}
+      <FeedbackBox key={service.id} targetId={service.id} />
     </article>
   );
 }

@@ -8,10 +8,6 @@
     "mapPosition": {
       "x": 16,
       "y": 42
-    },
-    "equivalents": {
-      "azure": "Azure Blob Storage",
-      "gcp": "Cloud Storage"
     }
   },
   {
@@ -23,10 +19,6 @@
     "mapPosition": {
       "x": 32,
       "y": 22
-    },
-    "equivalents": {
-      "azure": "—",
-      "gcp": "BigLake Iceberg tables"
     }
   },
   {
@@ -38,10 +30,6 @@
     "mapPosition": {
       "x": 30,
       "y": 72
-    },
-    "equivalents": {
-      "azure": "Azure Blob Storage (Archive tier)",
-      "gcp": "Cloud Storage (Archive class)"
     }
   },
   {
@@ -53,10 +41,6 @@
     "mapPosition": {
       "x": 43,
       "y": 48
-    },
-    "equivalents": {
-      "azure": "Azure Managed Disks",
-      "gcp": "Persistent Disk"
     }
   },
   {
@@ -68,10 +52,6 @@
     "mapPosition": {
       "x": 58,
       "y": 30
-    },
-    "equivalents": {
-      "azure": "Azure Files",
-      "gcp": "Filestore"
     }
   },
   {
@@ -83,10 +63,6 @@
     "mapPosition": {
       "x": 60,
       "y": 74
-    },
-    "equivalents": {
-      "azure": "Azure Backup",
-      "gcp": "Backup and DR Service"
     }
   },
   {

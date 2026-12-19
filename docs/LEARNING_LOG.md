@@ -91,3 +91,51 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ the nearest-neighbour trail sometimes draws a long line across an island (Machine Learning). If it bothers us, store an explicit trail order per region.
 - _What could break:_ positions are tuned for English labels. Spanish names are the same (AWS names stay English), but Arabic flips the map, so Stage 4 must re-run the overlap check in RTL.
 - _With more time:_ let the admin page drag pins on the map and save `mapPosition` directly.
+
+## Stage 3: finishing the service card
+
+**What we built.** Two new parts on the card. _Similar in other clouds_ shows the closest Microsoft Azure and Google Cloud service as chips that open the official docs in a new tab (or "—" when there is no close equivalent). The _feedback box_ has Yes / Not really, a love (heart) toggle, an optional comment with a live 500-character counter, a hidden spam trap and Send. After sending, a ✓ thank-you replaces the buttons, and this browser remembers it for that service.
+
+**Decision from you.** Equivalents are added one service at a time, when you publish it, each with a link to the official docs. Only S3 and EBS have sample equivalents (in the dev fixtures). The schema only accepts docs links on `learn.microsoft.com`, `azure.microsoft.com`, `cloud.google.com` and `docs.cloud.google.com`, so a typo or a random link can't slip in.
+
+**Concepts used (in plain words).**
+
+- _Missing data is normal._ `eq ? eq.name : '—'`: show the answer if there is one, otherwise a dash.
+- _State is a whiteboard._ The Yes, heart and comment live in React state (`useState`) while the visitor chooses. They're gone when the page closes.
+- _localStorage is a notebook._ After Send we write "already sent feedback on s3" to the browser's notebook, so the thank-you is still there next week, on that device only.
+- _A `key` gives a fresh whiteboard._ `<FeedbackBox key={service.id} />` makes React start a new, empty box when you switch from S3 to EBS, instead of carrying the S3 vote over.
+- _Honeypot._ A form field that people never see (moved off-screen, hidden from screen readers, skipped by Tab) but robots fill in. If it has text, we quietly pretend it worked and send nothing.
+
+**Not yet connected.** Send doesn't leave the browser yet. `submitFeedback()` in `src/lib/feedback.ts` has one marked line that Stage 8 replaces with the real private Supabase insert.
+
+**Files touched.** `data/dev-fixtures.json`, `data/services.json`, `schemas/{defs,services}.schema.json`, `src/types.ts`, `src/lib/feedback.ts`, `src/components/card/{CloudEquivalents,FeedbackBox,ServiceCard}.tsx`, `src/i18n/en.ts`, `tests/card.test.tsx`.
+
+**How to verify it yourself.**
+
+1. `git pull`, `npm run dev`.
+2. On the S3 card, click _Azure Blob Storage_ and _Cloud Storage_: each opens the docs in a new tab.
+3. Send is grey until you pick Yes / Not really / heart or type a comment.
+4. Type a comment and watch the counter. Press Send: the ✓ thank-you appears.
+5. Reload the page: S3 still shows the thank-you. EBS still shows the buttons.
+6. To reset, open DevTools (F12) → Application → Local Storage → delete `awsmap:feedbackSent`.
+7. `npm test` should show 29 passed.
+
+**Quiz.**
+
+1. Why do we give the feedback box `key={service.id}`?
+2. A robot fills the hidden "website" field and presses Send. What does it see, and what do you receive?
+3. Why does the schema limit which websites an equivalent link can point to?
+
+<details><summary>Answers</summary>
+
+1. So React builds a new, empty box for each service. Without it, a "Yes" on S3 would still be selected when you open EBS.
+2. It sees the normal thank-you message, and you receive nothing. It gets no hint that it was caught.
+3. To stop typos and bad links (for example a phishing page) from being published. Only the official Microsoft and Google docs sites are allowed.
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ docs URLs change over time. A scheduled CI job that checks every link once a week would catch broken ones.
+- _What could break:_ "one vote per service per browser" is only a courtesy. Someone can clear storage and vote again. Real limits must live on the server (Stage 8).
+- _With more time:_ animate the switch from buttons to the thank-you, and send the feedback in the background so the visitor never waits.

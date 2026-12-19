@@ -48,13 +48,13 @@
       },
       "equivalents": {
         "type": "object",
-        "required": ["azure", "gcp"],
+        "description": "Closest Azure and Google Cloud services. Leave one out when there is no close equivalent; the card shows a dash.",
         "properties": {
           "azure": {
-            "type": "string"
+            "$ref": "defs.schema.json#/definitions/equivalent"
           },
           "gcp": {
-            "type": "string"
+            "$ref": "defs.schema.json#/definitions/equivalent"
           }
         },
         "additionalProperties": false
