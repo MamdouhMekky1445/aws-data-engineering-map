@@ -119,6 +119,21 @@ export function ServiceCard({
         </a>
       )}
 
+      {service.docsUrl && (
+        <a
+          href={service.docsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.awsDocsLabel(service.name)}
+          className="-mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line font-semibold text-ink no-underline hover:border-[var(--region)] hover:bg-[color-mix(in_srgb,var(--region)_6%,white)]"
+        >
+          {t.awsDocs}
+          <span aria-hidden="true" className="text-muted">
+            ↗
+          </span>
+        </a>
+      )}
+
       {/* key: a fresh box (empty whiteboard) for each service */}
       <FeedbackBox key={service.id} targetId={service.id} />
     </article>

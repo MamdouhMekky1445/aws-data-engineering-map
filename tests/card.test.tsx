@@ -95,3 +95,16 @@ describe('feedback box', () => {
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 });
+
+describe('AWS docs link', () => {
+  it('links the service to its official AWS documentation', async () => {
+    const { RegionSection } = await import('../src/components/map/RegionSection');
+    const { categories, servicesIn } = await import('../src/lib/data');
+    render(<RegionSection category={categories[0]} services={servicesIn('storage')} />);
+    const link = screen.getByRole('link', {
+      name: 'Amazon S3: open the AWS documentation (new tab)',
+    });
+    expect(link).toHaveAttribute('href', 'https://docs.aws.amazon.com/s3/');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+});

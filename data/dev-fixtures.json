@@ -4,6 +4,7 @@
     "s3": {
       "status": "published",
       "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "docsUrl": "https://docs.aws.amazon.com/s3/",
       "publishDate": "2026-12-01",
       "summary": {
         "en": "Object storage for any amount of data, and the usual landing zone of an AWS data lake.",
@@ -51,6 +52,7 @@
     "ebs": {
       "status": "published",
       "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "docsUrl": "https://docs.aws.amazon.com/ebs/",
       "publishDate": "2026-12-08",
       "summary": {
         "en": "Block storage volumes for EC2, like a virtual hard drive attached to one instance.",

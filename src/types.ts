@@ -35,6 +35,8 @@ export interface Service {
   icon: string;
   status: ServiceStatus;
   linkedinUrl?: string;
+  /** Official AWS documentation page for the service. */
+  docsUrl?: string;
   publishDate?: string; // YYYY-MM-DD
   summary?: Localized;
   useCases?: LocalizedList;

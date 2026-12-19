@@ -24,6 +24,8 @@ export const en = {
   categoriesNav: 'Categories',
   more: 'More regions',
   similar: 'Similar in other clouds',
+  awsDocs: 'AWS documentation',
+  awsDocsLabel: (name: string) => `${name}: open the AWS documentation (new tab)`,
   noEquivalent: 'No close equivalent',
   openDocs: (name: string, cloud: string) => `${name}: open the ${cloud} documentation (new tab)`,
   helpQ: 'Did this content help you?',

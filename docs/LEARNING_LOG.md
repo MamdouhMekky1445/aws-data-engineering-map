@@ -106,6 +106,8 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _A `key` gives a fresh whiteboard._ `<FeedbackBox key={service.id} />` makes React start a new, empty box when you switch from S3 to EBS, instead of carrying the S3 vote over.
 - _Honeypot._ A form field that people never see (moved off-screen, hidden from screen readers, skipped by Tab) but robots fill in. If it has text, we quietly pretend it worked and send nothing.
 
+**AWS docs link (your request).** Each service can also have a `docsUrl` pointing at its official AWS documentation. The card shows it as an outlined _AWS documentation ↗_ button under the LinkedIn button. The schema only accepts `docs.aws.amazon.com` or `aws.amazon.com` links. Like the equivalents, you add it when you publish each service.
+
 **Not yet connected.** Send doesn't leave the browser yet. `submitFeedback()` in `src/lib/feedback.ts` has one marked line that Stage 8 replaces with the real private Supabase insert.
 
 **Files touched.** `data/dev-fixtures.json`, `data/services.json`, `schemas/{defs,services}.schema.json`, `src/types.ts`, `src/lib/feedback.ts`, `src/components/card/{CloudEquivalents,FeedbackBox,ServiceCard}.tsx`, `src/i18n/en.ts`, `tests/card.test.tsx`.
@@ -118,7 +120,8 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 4. Type a comment and watch the counter. Press Send: the ✓ thank-you appears.
 5. Reload the page: S3 still shows the thank-you. EBS still shows the buttons.
 6. To reset, open DevTools (F12) → Application → Local Storage → delete `awsmap:feedbackSent`.
-7. `npm test` should show 29 passed.
+7. Click _AWS documentation ↗_ on S3: the AWS docs open in a new tab.
+8. `npm test` should show 30 passed.
 
 **Quiz.**
 

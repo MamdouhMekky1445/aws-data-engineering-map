@@ -31,6 +31,11 @@
       "linkedinUrl": {
         "$ref": "defs.schema.json#/definitions/linkedinUrl"
       },
+      "docsUrl": {
+        "type": "string",
+        "pattern": "^https://(docs\\.aws\\.amazon\\.com|aws\\.amazon\\.com)/",
+        "description": "Official AWS documentation page for this service."
+      },
       "publishDate": {
         "$ref": "defs.schema.json#/definitions/date"
       },
