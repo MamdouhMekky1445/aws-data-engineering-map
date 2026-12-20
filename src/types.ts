@@ -96,6 +96,5 @@ export interface Project {
   /** Uploaded architecture image, e.g. "diagrams/batch-data-lake.svg" (inside /public). */
   diagram?: string;
   linkedinUrl?: string;
-  githubUrl?: string;
   publishDate?: string;
 }

@@ -96,9 +96,9 @@ export const es: UiStrings = {
   projDesc:
     'Mira cómo los servicios trabajan juntos, de los datos en bruto a los dashboards, con cada paso explicado.',
   kinds: { pipeline: 'Pipeline', 'case-study': 'Caso de estudio', project: 'Proyecto' },
-  projNote: 'Diagrama de arquitectura, explicación paso a paso y código',
+  projNote: 'Diagrama de arquitectura y explicación paso a paso',
   projSoonBody:
-    'Todavía se está escribiendo. Incluirá un diagrama de arquitectura, una explicación paso a paso y el código.',
+    'Todavía se está escribiendo. Incluirá un diagrama de arquitectura y una explicación paso a paso.',
   projEmptyTitle: 'Primer proyecto próximamente',
   projEmptyBody:
     'Aquí aparecerán pipelines completos, casos de estudio y proyectos a medida que se publiquen.',
@@ -110,7 +110,6 @@ export const es: UiStrings = {
   mapCrumb: 'Mapa',
   publishedOn: (date) => `Publicado el ${date}`,
   readPost: 'Lee el post en LinkedIn\u00A0→',
-  viewCode: 'Ver el código en GitHub',
   architecture: 'Arquitectura',
   diagramAlt: (title) => `Diagrama de arquitectura: ${title}`,
   servicesUsed: 'Servicios usados: haz clic en uno para abrir su tarjeta en el mapa',

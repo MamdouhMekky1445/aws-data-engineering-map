@@ -61,10 +61,6 @@
       "linkedinUrl": {
         "$ref": "defs.schema.json#/definitions/linkedinUrl"
       },
-      "githubUrl": {
-        "type": "string",
-        "pattern": "^https://github\\.com/"
-      },
       "publishDate": {
         "$ref": "defs.schema.json#/definitions/date"
       }

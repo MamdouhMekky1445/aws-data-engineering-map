@@ -95,9 +95,9 @@ export const en = {
   projDesc:
     'See how the services work together, from raw data to dashboards, with each step explained.',
   kinds: { pipeline: 'Pipeline', 'case-study': 'Case study', project: 'Project' },
-  projNote: 'Architecture diagram, step-by-step explanation and code',
+  projNote: 'Architecture diagram and step-by-step explanation',
   projSoonBody:
-    'This is still being written. It will include an architecture diagram, a step-by-step explanation and the code.',
+    'This is still being written. It will include an architecture diagram and a step-by-step explanation.',
   projEmptyTitle: 'First project coming soon',
   projEmptyBody:
     'Full pipelines, case studies and projects will appear here as they are published.',
@@ -109,7 +109,6 @@ export const en = {
   mapCrumb: 'Map',
   publishedOn: (date: string) => `Published ${date}`,
   readPost: 'Read the LinkedIn post\u00A0→',
-  viewCode: 'View the code on GitHub',
   architecture: 'Architecture',
   diagramAlt: (title: string) => `Architecture diagram: ${title}`,
   servicesUsed: 'Services used: click one to open its card on the map',

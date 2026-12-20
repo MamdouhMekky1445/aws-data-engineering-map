@@ -91,16 +91,6 @@ export function ProjectPage({ project }: { project: Project }) {
                   {t.readPost}
                 </a>
               )}
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center rounded-xl bg-ink px-[18px] text-sm font-semibold text-white no-underline hover:bg-[#1c2c45]"
-                >
-                  {t.viewCode}
-                </a>
-              )}
             </div>
           </div>
 
