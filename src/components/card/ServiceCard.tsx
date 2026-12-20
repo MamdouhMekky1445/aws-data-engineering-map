@@ -3,15 +3,7 @@ import { useI18n } from '../../i18n';
 import { CloseIcon, LockIcon, ServiceIcon } from '../icons';
 import { CloudEquivalents } from './CloudEquivalents';
 import { FeedbackBox } from './FeedbackBox';
-
-function formatDate(iso: string, locale: string): string {
-  // Parse as a calendar date (no time zone shift), then format for the visitor's language.
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale, {
-    dateStyle: 'medium',
-    timeZone: 'UTC',
-  });
-}
+import { formatDate } from '../../lib/date';
 
 const label =
   'mb-1.5 text-xs font-bold uppercase tracking-[.06em] text-[color-mix(in_srgb,var(--region)_70%,black)]';

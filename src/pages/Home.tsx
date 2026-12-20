@@ -1,9 +1,12 @@
-import { categories, progress, services, servicesIn } from '../lib/data';
+import { useState } from 'react';
+import { categories, progress, projects, services, servicesIn } from '../lib/data';
 import { useT } from '../i18n';
 import { TopBar } from '../components/layout/TopBar';
 import { Footer } from '../components/layout/Footer';
 import { RegionSection } from '../components/map/RegionSection';
 import { MoreRegions } from '../components/overview/MoreRegions';
+import { ProjectsBand } from '../components/projects/ProjectsBand';
+import { AboutSection } from '../components/AboutSection';
 
 // The first two regions are shown in full at the top (as in the mockup);
 // the "More regions" cards then act as a table of contents for the rest.
@@ -18,12 +21,16 @@ export function Home() {
   const suggestion =
     categories.find((c) => progress(servicesIn(c.id)).published > 0) ?? categories[0];
 
+  // A link like ?service=s3#storage (from a project page) opens that service's card.
+  const [linked] = useState(() => new URLSearchParams(window.location.search).get('service'));
+
   const region = (c: (typeof categories)[number]) => (
     <RegionSection
       key={c.id}
       category={c}
       services={servicesIn(c.id)}
       suggestion={suggestion.id === c.id ? undefined : suggestion}
+      initialServiceId={linked ?? undefined}
     />
   );
 
@@ -40,6 +47,12 @@ export function Home() {
               {t.h1}
             </h1>
             <p className="max-w-[640px] text-lg leading-relaxed text-muted">{t.sub}</p>
+            <a
+              href="#projects"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink no-underline hover:border-ink"
+            >
+              {t.seePipelines}
+            </a>
           </div>
           <div className="flex flex-[1_1_300px] flex-col gap-3 rounded-[18px] border border-line bg-white p-5">
             <p className="flex items-center gap-3 text-sm">
@@ -61,6 +74,8 @@ export function Home() {
         {featured.map(region)}
         <MoreRegions categories={rest} services={services} />
         {rest.map(region)}
+        <ProjectsBand projects={projects} />
+        <AboutSection />
       </main>
       <Footer />
     </>

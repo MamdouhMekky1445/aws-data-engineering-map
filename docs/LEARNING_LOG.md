@@ -278,3 +278,54 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - One primary button only: **Read the full post on LinkedIn**, placed right before the feedback question (read first, then react).
 - AWS docs and Quiz me became small outline buttons, side by side in a 2-column grid.
 - Arrows are glued to their words with a non-breaking space (`\u00A0`) so they never wrap alone; the Spanish label was shortened to "Practicar (n)".
+
+## Stage 6: Projects, case studies and full pipelines
+
+**What we built.** A dark **Projects** band after all the islands, with Pipeline, Case study and Project cards. Each card shows its service chain as chips (S3 → Glue → Athena → QuickSight). A locked card opens a small **"Coming soon"** pop-up with the chain and a Follow on LinkedIn button. A published card opens its own page at **`/projects/<slug>/`**: header with LinkedIn and GitHub buttons, architecture, "Services used" chips that open each service's card on the map, numbered steps, a result box and the feedback box. We also added the **About me** section, a **404 page** ("This spot isn't on the map"), "Projects" in both menus, and a **"See real pipelines ↓"** link near the top.
+
+**Your decisions.** Projects sit after all the islands (they make most sense once visitors have seen the services), with two pointers so nobody misses them. The five starter cards are **test data only** (in `dev-fixtures.json`); the real `data/projects.json` starts empty and you'll add real projects from the admin page in Stage 7. The live site shows a "First project coming soon" panel until then.
+
+**Concepts used (in plain words).**
+
+- _One mould, many pieces (a template)._ `ProjectPage.tsx` is written once; every project in `projects.json` is poured into it. A new project is new data, not new code.
+- _The receptionist (a router)._ `lib/router.ts` reads the address and picks Home, a project page, or "not on the map". It's about 60 lines with no new package. `Link` changes the address with `history.pushState`, so pages switch without a reload, and the Back button still works.
+- _The printed door sign (pre-rendering)._ LinkedIn's preview robot doesn't run JavaScript. So after each build, a tiny Vite plugin copies `index.html` into `projects/<slug>/index.html` with the title, description and address baked in (`lib/pageMeta.ts`), and writes `404.html` for wrong addresses. GitHub Pages serves those files as they are.
+- _Doorways between pages._ A service chip links to `/?service=s3#storage`. The map reads `service` and opens that card; the `#storage` part scrolls to the region. Locked services show a lock and aren't links.
+- _No diagram yet? Draw one._ If a project has no uploaded image, the page draws the chain as boxes coloured by region (side by side on wide screens, stacked with ↓ on phones).
+
+**Bugs we met.**
+
+- A test failed with "scrollIntoView is not a function". _Read the error:_ the test browser (jsdom) has no scrolling. _Guess:_ the code is fine and only the test browser lacks it. _Fix:_ call it only if it exists, and stub `scrollTo` in `tests/setup.ts`.
+- On Arabic phones the stacked diagram arrows pointed **up**. _Why:_ we flip arrows for right-to-left, then rotate them 90° for the stacked layout. Flip plus rotate made "down" into "up". _Fix:_ flip only on wide screens (`sm:rtl:-scale-x-100`).
+
+**Files touched.** `data/projects.json`, `data/dev-fixtures.json`, `schemas/projects.schema.json`, `scripts/validate-data.mjs`, `src/types.ts`, `src/lib/{data,router,pageMeta,date}.ts`, `src/App.tsx`, `src/components/Link.tsx`, `src/components/projects/*`, `src/components/AboutSection.tsx`, `src/components/layout/{TopBar,PageHeader}.tsx`, `src/pages/{Home,ProjectPage,NotFound}.tsx`, `src/components/map/RegionSection.tsx`, `src/i18n/*`, `index.html` (link-preview tags), `vite.config.ts`, `tests/projects.test.tsx`.
+
+**How to verify it yourself.**
+
+1. `git pull`, `npm run dev`, open http://localhost:5173.
+2. Click **See real pipelines ↓** (or **Projects** in the menu or ☰ on a phone). You'll see 5 sample cards.
+3. Click **Real-time clickstream**: a pop-up opens. Press Escape: focus goes back to the card.
+4. Click **Batch data lake pipeline**: the address becomes `/projects/batch-data-lake/`. Click the **Amazon S3** chip: you're back on the map with the S3 card open. Press the browser's Back button: you're on the project page again.
+5. Open http://localhost:5173/anything: "This spot isn't on the map".
+6. Run `npm run build`, then look in `dist/`: there's a `404.html`, and no `projects/` folder yet, because the real list is empty.
+7. `npm test` → 64 passed.
+
+**Quiz.**
+
+1. Why does a locked project open a pop-up instead of its own page?
+2. What does the build write into `dist/projects/<slug>/index.html`, and who is it mainly for?
+3. On a project page, why is the "AWS Glue" chip not a link (in the dev samples)?
+
+<details><summary>Answers</summary>
+
+1. A locked project has no content yet (no steps, diagram or post), so there's nothing to show on a page. The pop-up just says what's coming and how to get notified.
+2. A copy of the site's HTML with the project's title, description and address baked in. It's mainly for robots that don't run JavaScript, like LinkedIn's link preview and search engines.
+3. Glue is still locked on the map, so there's no card to open yet. Same rule as the pins.
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ renaming a published project's slug breaks every link already shared on LinkedIn. The admin page should lock the slug once a project is published.
+- _What could break:_ the pre-printed pages only have English titles. That's fine for LinkedIn, but a Spanish or Arabic share still shows English in the preview.
+- _With more time:_ each project page gets its own preview image (planned for the deploy stage), and a sitemap lists every project page for search engines.

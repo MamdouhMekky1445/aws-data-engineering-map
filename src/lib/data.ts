@@ -1,8 +1,9 @@
 import categoriesJson from '../../data/categories.json';
 import servicesJson from '../../data/services.json';
 import quizzesJson from '../../data/quizzes.json';
+import projectsJson from '../../data/projects.json';
 import devFixtures from '../../data/dev-fixtures.json';
-import type { Category, QuizBank, Service } from '../types';
+import type { Category, Project, QuizBank, Service } from '../types';
 
 type ServicePatch = Partial<Omit<Service, 'id' | 'category' | 'name'>>;
 
@@ -48,4 +49,32 @@ export function mergeQuizzes(base: QuizBank, extra: QuizBank): QuizBank {
   for (const [region, list] of Object.entries(extra))
     out[region] = [...(out[region] ?? []), ...list];
   return out;
+}
+
+const baseProjects = projectsJson as unknown as Project[];
+
+// Dev builds add five sample project cards (one published) so the band and the
+// page can be built before any real project exists. Same tree-shaking rule as above.
+export const projects: Project[] = import.meta.env.DEV
+  ? [...baseProjects, ...(devFixtures.projects as unknown as Project[])]
+  : baseProjects;
+
+/** A project page exists only for a published project. */
+export function findPublishedProject(
+  slug: string,
+  list: Project[] = projects,
+): Project | undefined {
+  return list.find((p) => p.slug === slug && p.status === 'published');
+}
+
+const serviceIndex = new Map(services.map((s) => [s.id, s]));
+
+/** The services a project uses, in flow order (unknown ids are skipped). */
+export function projectServices(p: Project): Service[] {
+  return p.services.map((id) => serviceIndex.get(id)).filter((s): s is Service => !!s);
+}
+
+/** Short chip label: "Amazon S3" becomes "S3", "AWS Glue" becomes "Glue". */
+export function chipLabel(s: Service): string {
+  return s.shortName ?? s.name.replace(/^(Amazon|AWS)\s+/, '');
 }

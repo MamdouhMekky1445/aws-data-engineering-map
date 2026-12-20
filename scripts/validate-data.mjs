@@ -1,7 +1,7 @@
 // Checks every file in /data against its JSON Schema, plus a few rules a schema
 // can't express (unique ids, every service points to a real category).
 // Run with `npm run validate:data`; CI runs it on every push.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import Ajv from 'ajv';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -9,7 +9,7 @@ const ajv = new Ajv({ allErrors: true });
 ajv.addSchema(read('schemas/defs.schema.json'));
 
 const errors = [];
-for (const name of ['categories', 'services', 'quizzes']) {
+for (const name of ['categories', 'services', 'quizzes', 'projects']) {
   const validate = ajv.compile(read(`schemas/${name}.schema.json`));
   if (!validate(read(`data/${name}.json`))) {
     for (const e of validate.errors) errors.push(`${name}.json ${e.instancePath} ${e.message}`);
@@ -39,11 +39,25 @@ for (const [region, list] of Object.entries(quizzes)) {
   }
 }
 
+const projects = read('data/projects.json');
+const projectIds = new Set();
+const slugs = new Set();
+for (const p of projects) {
+  if (projectIds.has(p.id)) errors.push(`projects.json: duplicate id "${p.id}"`);
+  if (slugs.has(p.slug)) errors.push(`projects.json: duplicate slug "${p.slug}"`);
+  projectIds.add(p.id);
+  slugs.add(p.slug);
+  for (const id of p.services ?? [])
+    if (!serviceById.has(id)) errors.push(`projects.json: "${p.id}" uses unknown service "${id}"`);
+  if (p.diagram && !existsSync(new URL(`../public/${p.diagram}`, import.meta.url)))
+    errors.push(`projects.json: "${p.id}" diagram file public/${p.diagram} is missing`);
+}
+
 if (errors.length) {
   console.error(`Data validation failed:\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
 const questionCount = Object.values(quizzes).flat().length;
 console.log(
-  `Data OK: ${categories.length} categories, ${services.length} services, ${questionCount} quiz questions.`,
+  `Data OK: ${categories.length} categories, ${services.length} services, ${questionCount} quiz questions, ${projects.length} projects.`,
 );

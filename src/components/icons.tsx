@@ -121,3 +121,9 @@ const categoryIcons: Record<string, ReactNode> = {
 export function ServiceIcon({ icon, size = 22 }: { icon: string; size?: number }) {
   return <Svg size={size}>{categoryIcons[icon] ?? categoryIcons.storage}</Svg>;
 }
+/** Points right; add `rtl:-scale-x-100` so it follows the reading direction. */
+export const ArrowIcon = (p: { size?: number; className?: string }) => (
+  <Svg {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Svg>
+);

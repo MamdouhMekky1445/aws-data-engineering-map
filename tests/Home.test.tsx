@@ -8,7 +8,8 @@ describe('Home page with all regions', () => {
     const titles = screen
       .getAllByRole('heading', { level: 2 })
       .map((h) => h.textContent)
-      .filter((t) => t !== 'More regions');
+      .filter((t) => !['More regions', 'Projects, case studies & full pipelines'].includes(t!))
+      .slice(0, 12);
     expect(titles).toHaveLength(12);
     expect(titles[0]).toBe('Storage');
     expect(titles[11]).toBe('Cost & Other');
@@ -61,8 +62,9 @@ describe('phone menu', () => {
     expect(burger).toHaveAccessibleName('Close menu');
     const menu = screen.getByRole('navigation', { name: 'All regions' });
     const links = within(menu).getAllByRole('link');
-    expect(links).toHaveLength(12);
+    expect(links).toHaveLength(13);
     expect(links[11]).toHaveAttribute('href', '#cost');
+    expect(links[12]).toHaveAttribute('href', '#projects');
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('navigation', { name: 'All regions' })).toBeNull();

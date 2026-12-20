@@ -8,7 +8,8 @@
     "types": ["node"],
     "noEmit": true,
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["vite.config.ts"]
 }

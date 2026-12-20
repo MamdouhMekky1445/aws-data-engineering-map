@@ -18,14 +18,18 @@ export function RegionSection({
   category,
   services,
   suggestion,
+  initialServiceId,
 }: {
   category: Category;
   services: Service[];
   /** Where to send visitors when this region has nothing published yet. */
   suggestion?: Category;
+  /** Open this service's card first (when it is published and in this region). */
+  initialServiceId?: string;
 }) {
   const { t, pick } = useI18n();
-  const firstOpen = services.find((s) => s.status === 'published')?.id ?? null;
+  const linked = services.find((s) => s.id === initialServiceId && s.status === 'published');
+  const firstOpen = linked?.id ?? services.find((s) => s.status === 'published')?.id ?? null;
   const [selectedId, setSelectedId] = useState<string | null>(firstOpen);
   const selected = services.find((s) => s.id === selectedId && s.status === 'published');
   const { published, total } = progress(services);

@@ -30,6 +30,7 @@ export function TopBar({
       .slice(0, MENU_REGIONS)
       .map((c) => ({ href: `#${c.id}`, label: pick(c.shortTitle ?? c.title) })),
     { href: '#more', label: t.moreNav },
+    { href: '#projects', label: t.projectsNav },
   ];
 
   // While the menu is open: Escape closes it, and focus goes into it (and back to the button after).
@@ -159,6 +160,17 @@ export function TopBar({
                   </li>
                 );
               })}
+              <li className="mt-1 border-t border-line pt-1">
+                <a
+                  href="#projects"
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-ink no-underline hover:bg-chip"
+                >
+                  <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-[4px] bg-ink" />
+                  <span className="w-6" />
+                  <span className="flex-1 font-semibold">{t.projectsNav}</span>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

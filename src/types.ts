@@ -67,3 +67,35 @@ export interface QuizQuestion {
 
 /** Questions grouped by region id. */
 export type QuizBank = Record<string, QuizQuestion[]>;
+
+export type ProjectKind = 'pipeline' | 'case-study' | 'project';
+
+/** One numbered step on a project page: a short title and one or two sentences. */
+export interface ProjectStep {
+  title: Localized;
+  body: Localized;
+}
+
+/**
+ * A pipeline, case study or project. Like a service, it stays locked until its
+ * LinkedIn post is live; then it gets its own page at /projects/<slug>/.
+ */
+export interface Project {
+  id: string;
+  /** The page address: /projects/<slug>/. Lowercase words joined by hyphens. */
+  slug: string;
+  kind: ProjectKind;
+  status: ServiceStatus;
+  title: Localized;
+  summary?: Localized;
+  /** Service ids in flow order, e.g. ["s3", "glue", "athena", "quicksight"]. */
+  services: string[];
+  steps?: ProjectStep[];
+  /** Optional one or two lines: what it achieved or the main lesson. */
+  result?: Localized;
+  /** Uploaded architecture image, e.g. "diagrams/batch-data-lake.svg" (inside /public). */
+  diagram?: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  publishDate?: string;
+}

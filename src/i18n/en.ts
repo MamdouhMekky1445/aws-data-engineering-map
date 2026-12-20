@@ -87,6 +87,43 @@ export const en = {
   awsDocsShort: 'AWS docs',
   quizMeShort: (n: number) => `Quiz me (${Math.min(n, 10)})`,
   quizSoonShort: 'Quiz soon',
+  // Projects
+  projectsNav: 'Projects',
+  seePipelines: 'See real pipelines\u00A0↓',
+  projKicker: 'Beyond single services',
+  projTitle: 'Projects, case studies & full pipelines',
+  projDesc:
+    'See how the services work together, from raw data to dashboards, with each step explained.',
+  kinds: { pipeline: 'Pipeline', 'case-study': 'Case study', project: 'Project' },
+  projNote: 'Architecture diagram, step-by-step explanation and code',
+  projSoonBody:
+    'This is still being written. It will include an architecture diagram, a step-by-step explanation and the code.',
+  projEmptyTitle: 'First project coming soon',
+  projEmptyBody:
+    'Full pipelines, case studies and projects will appear here as they are published.',
+  projectSoonLabel: (title: string) => `${title}, coming soon`,
+  viewProject: 'View project\u00A0→',
+  flowLabel: 'Services in order',
+  backToMap: '←\u00A0Back to the map',
+  breadcrumb: 'Breadcrumb',
+  mapCrumb: 'Map',
+  publishedOn: (date: string) => `Published ${date}`,
+  readPost: 'Read the LinkedIn post\u00A0→',
+  viewCode: 'View the code on GitHub',
+  architecture: 'Architecture',
+  diagramAlt: (title: string) => `Architecture diagram: ${title}`,
+  servicesUsed: 'Services used: click one to open its card on the map',
+  howItWorks: 'How it works',
+  resultTitle: 'Result / key takeaway',
+  serviceSoon: (name: string) => `${name}, coming soon`,
+  // About me
+  about: 'About me',
+  bio: 'Data engineer sharing what I learn on the way to the AWS Certified Data Engineer – Associate, one service at a time.',
+  badge: 'Certification badge: coming soon',
+  // 404
+  notFoundTitle: 'This spot isn’t on the map',
+  notFoundBody: 'The link may be old, or this page hasn’t been published yet.',
+  backHome: 'Back to the map',
 };
 
 export type UiStrings = typeof en;
