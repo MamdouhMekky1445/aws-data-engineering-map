@@ -43,3 +43,17 @@ describe('data files', () => {
     expect(progress(servicesIn('storage', merged))).toEqual({ published: 2, total: 6 });
   });
 });
+
+describe('data file format', () => {
+  // The admin page saves with JSON.stringify(data, null, 2). Keeping every file in that
+  // exact shape means an admin save only shows the lines that really changed.
+  const files = import.meta.glob('../data/*.json', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  });
+  it.each(Object.entries(files))('%s is in the canonical format', (_name, text) => {
+    const raw = text as string;
+    expect(raw).toBe(JSON.stringify(JSON.parse(raw), null, 2) + '\n');
+  });
+});

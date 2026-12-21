@@ -148,9 +148,24 @@
           "ar": "تحتاج إلى تشفير في S3 بمفاتيح تُدار داخل AWS مع تسجيل كل استخدام للمفتاح في CloudTrail. أي خيار يناسب؟"
         },
         "options": {
-          "en": ["SSE-S3", "SSE-KMS", "SSE-C", "Client-side encryption only"],
-          "es": ["SSE-S3", "SSE-KMS", "SSE-C", "Solo cifrado del lado del cliente"],
-          "ar": ["SSE-S3", "SSE-KMS", "SSE-C", "تشفير من جهة العميل فقط"]
+          "en": [
+            "SSE-S3",
+            "SSE-KMS",
+            "SSE-C",
+            "Client-side encryption only"
+          ],
+          "es": [
+            "SSE-S3",
+            "SSE-KMS",
+            "SSE-C",
+            "Solo cifrado del lado del cliente"
+          ],
+          "ar": [
+            "SSE-S3",
+            "SSE-KMS",
+            "SSE-C",
+            "تشفير من جهة العميل فقط"
+          ]
         },
         "answerIndex": 1,
         "explanation": {
@@ -170,9 +185,24 @@
           "ar": "في كم منطقة توفر يعيش قرص Amazon EBS؟"
         },
         "options": {
-          "en": ["One", "Two", "Three", "All zones in the Region"],
-          "es": ["Una", "Dos", "Tres", "Todas las zonas de la región"],
-          "ar": ["منطقة واحدة", "منطقتان", "ثلاث مناطق", "كل مناطق الإقليم"]
+          "en": [
+            "One",
+            "Two",
+            "Three",
+            "All zones in the Region"
+          ],
+          "es": [
+            "Una",
+            "Dos",
+            "Tres",
+            "Todas las zonas de la región"
+          ],
+          "ar": [
+            "منطقة واحدة",
+            "منطقتان",
+            "ثلاث مناطق",
+            "كل مناطق الإقليم"
+          ]
         },
         "answerIndex": 0,
         "explanation": {
@@ -204,7 +234,12 @@
           "ar": "مسودة"
         },
         "options": {
-          "en": ["a", "b", "c", "d"]
+          "en": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
         },
         "answerIndex": 0,
         "explanation": {
@@ -224,7 +259,12 @@
           "ar": "مخفية"
         },
         "options": {
-          "en": ["a", "b", "c", "d"]
+          "en": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
         },
         "answerIndex": 0,
         "explanation": {
@@ -251,7 +291,12 @@
         "es": "Guarda archivos en bruto en S3, catalógalos y límpialos con Glue, consúltalos con Athena y crea un dashboard en QuickSight.",
         "ar": "استقبل الملفات الخام في S3، وفهرسها ونظفها باستخدام Glue، واستعلم عنها عبر Athena، ثم ابنِ لوحة معلومات في QuickSight."
       },
-      "services": ["s3", "glue", "athena", "quicksight"],
+      "services": [
+        "s3",
+        "glue",
+        "athena",
+        "quicksight"
+      ],
       "steps": [
         {
           "title": {
@@ -308,7 +353,12 @@
         "es": "Clickstream en tiempo real",
         "ar": "تحليل النقرات لحظيًا"
       },
-      "services": ["kinesis-data-streams", "data-firehose", "s3", "athena"]
+      "services": [
+        "kinesis-data-streams",
+        "data-firehose",
+        "s3",
+        "athena"
+      ]
     },
     {
       "id": "database-to-warehouse",
@@ -320,7 +370,12 @@
         "es": "Migrar una base de datos a un data warehouse",
         "ar": "ترحيل قاعدة بيانات إلى مستودع بيانات"
       },
-      "services": ["rds", "dms", "s3", "redshift"]
+      "services": [
+        "rds",
+        "dms",
+        "s3",
+        "redshift"
+      ]
     },
     {
       "id": "etl-orchestration",
@@ -332,7 +387,12 @@
         "es": "Orquestar ETL con Step Functions y EventBridge",
         "ar": "تنسيق ETL باستخدام Step Functions وEventBridge"
       },
-      "services": ["eventbridge", "step-functions", "glue", "sns"]
+      "services": [
+        "eventbridge",
+        "step-functions",
+        "glue",
+        "sns"
+      ]
     },
     {
       "id": "data-quality-gate",
@@ -344,7 +404,11 @@
         "es": "Control de calidad de datos con alertas",
         "ar": "بوابة جودة البيانات مع التنبيهات"
       },
-      "services": ["glue", "glue-data-quality", "sns"]
+      "services": [
+        "glue",
+        "glue-data-quality",
+        "sns"
+      ]
     }
   ]
 }

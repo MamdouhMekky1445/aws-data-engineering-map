@@ -329,3 +329,56 @@ A stage-by-stage record of how this site was built: what we made, the ideas behi
 - _What could break:_ renaming a published project's slug breaks every link already shared on LinkedIn. The admin page should lock the slug once a project is published.
 - _What could break:_ the pre-printed pages only have English titles. That's fine for LinkedIn, but a Spanish or Arabic share still shows English in the preview.
 - _With more time:_ each project page gets its own preview image (planned for the deploy stage), and a sitemap lists every project page for search engines.
+
+## Stage 7: the admin page
+
+**What we built.** `/admin`, your control panel. It has three tabs:
+
+- **Services:** search and filter, then edit with EN / ES / عربي tabs, Azure and Google Cloud equivalents, and **Publish & unlock**.
+- **Quiz:** regions with question counts, then an editor with four answers and one "correct" radio, a preview, Draft or Live, and a two-step delete.
+- **Projects:** filter by kind, then an editor with a service-chain builder, 3–6 numbered steps you can reorder, and an optional diagram upload.
+
+Each save becomes one commit with a clear message, such as `publish: Amazon S3`. On the first visit you connect GitHub with a fine-grained token, and **Forget token** removes it. The Feedback tab and sign-in come in Stage 8.
+
+**Your decisions.** Ajv (the rule checker) ships inside the admin page, so the form uses exactly the same rules as CI. The admin's own words are in English only; the content still has three language tabs.
+
+**Concepts used (in plain words).**
+
+- _Posting a letter to the repo._ GitHub Pages can't save anything, so the admin sends the new file to GitHub's API (`PUT /repos/…/contents/<path>`). GitHub records it as a normal commit.
+- _The hotel key card._ A fine-grained token opens one room: this repo, with Contents read/write only. It's kept in this browser's localStorage and sent only to `api.github.com`; that address is a constant in `github.ts`, never built from input.
+- _The version stamp (SHA)._ To save, you must say which version you started from. If someone saved in between, GitHub answers "conflict". We fetch the newest file, apply **the same change** on top (the change is a function, `change(latest)`), and try once more. If it conflicts again, we stop instead of overwriting.
+- _One rule book, two places._ `validate.ts` runs the same JSON Schemas as CI before anything is sent, then translates the technical messages into plain sentences such as "LinkedIn post URL is required".
+- _Text that survives the trip._ GitHub wants Base64. Plain `btoa()` breaks on Arabic, so we turn the text into UTF-8 bytes first (`TextEncoder`).
+- _One exact file format._ The admin writes `JSON.stringify(data, null, 2)`. A new test keeps hand-edited data files in the same shape, so a commit only shows the lines that really changed. Prettier now skips `data/*.json`.
+
+**A bug we met.** On a phone, tapping a service in the list seemed to do nothing. _Investigate:_ the editor did open, but below the long list, out of sight. _Fix:_ an editor that opens below the fold scrolls itself into view (`Panel reveal`).
+
+**Files touched.** `src/features/admin/*` (AdminApp, ConnectGitHub, ServicesTab, QuizTab, ProjectsTab, github, validate, edit, ui), `src/lib/router.ts`, `src/App.tsx`, `vite.config.ts` (writes `dist/admin/index.html` with `noindex`), `package.json` (ajv moved to dependencies), `.prettierignore`, `tests/admin.test.tsx`, `tests/data.test.ts`.
+
+**How to verify it yourself.**
+
+1. `git pull`, `npm install`, `npm run dev`, open http://localhost:5173/admin/.
+2. Create the token (the "How to create the token" box lists the steps), paste it, and press **Test & save**. Three green ticks appear.
+3. **This makes real commits to `main`.** For a safe first try, open a locked service, add a sentence, and press **Save draft**. On GitHub you'll see a commit "draft: …" that changes only that service. The map is unchanged, because it's still locked.
+4. Press **Forget token**: you're back at the connect screen.
+5. `npm test` → 83 passed. `npm run build` → `dist/admin/index.html` contains `noindex`.
+
+**Quiz.**
+
+1. Where does the token live, and which website is it ever sent to?
+2. You save from your laptop while a save from your phone landed a moment earlier. What happens?
+3. Why does the admin check the data with the schemas before sending, if CI checks it anyway?
+
+<details><summary>Answers</summary>
+
+1. Only in this browser's localStorage, and it's only sent to api.github.com.
+2. GitHub refuses the stale version stamp (conflict). The admin fetches the newest file, applies your change on top, and saves once more. If that conflicts too, it stops and tells you.
+3. CI runs after the commit, so a broken file would already be in the repo and could break the deploy. Checking first means a broken file is never sent.
+
+</details>
+
+**How a senior engineer would think about this.**
+
+- _What could break:_ the token expires (you set 90 days), and saves then fail with "GitHub did not accept the token". Make a new one and paste it again.
+- _What could break:_ two tabs open on the same project, each saving different fields. The retry applies each tab's whole editor, so the last save wins for that project. Fine for one person; a team would need per-field merging.
+- _With more time:_ a "what will change" preview (a diff) before each commit, and warning you when leaving a form with unsaved changes.

@@ -2,7 +2,7 @@
 
 A trilingual (English, Español, عربي) game-style map of the AWS services on the **AWS Certified Data Engineer – Associate (DEA-C01)** exam, with the closest Microsoft Azure and Google Cloud equivalents. Each region is an island; each service is a location that unlocks when a LinkedIn post about it is published.
 
-> Work in progress: Stage 6 of 10 (projects section). Full README with screenshots, live link and publishing guide comes in the last stage. See [docs/LEARNING_LOG.md](docs/LEARNING_LOG.md).
+> Work in progress: Stage 7 of 10 (admin page). Full README with screenshots, live link and publishing guide comes in the last stage. See [docs/LEARNING_LOG.md](docs/LEARNING_LOG.md).
 
 ## Run locally
 

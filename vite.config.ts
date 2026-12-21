@@ -42,6 +42,17 @@ function projectPages(): Plugin {
         });
         writeFileSync(resolve(dir, 'index.html'), html);
       }
+      // /admin gets its own copy marked noindex, so search engines skip it.
+      mkdirSync(resolve(outDir, 'admin'), { recursive: true });
+      writeFileSync(
+        resolve(outDir, 'admin', 'index.html'),
+        renderPageHtml(template, {
+          title: `Admin · ${site}`,
+          description: 'Private admin page.',
+          url: `${SITE_URL}admin/`,
+          noindex: true,
+        }),
+      );
       writeFileSync(
         resolve(outDir, '404.html'),
         renderPageHtml(template, {
