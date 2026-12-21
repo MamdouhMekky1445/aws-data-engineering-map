@@ -26,10 +26,34 @@
     "category": "storage",
     "name": "S3 Glacier",
     "icon": "storage",
-    "status": "locked",
+    "status": "published",
     "mapPosition": {
       "x": 30,
       "y": 72
+    },
+    "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+    "publishDate": "2026-12-21",
+    "summary": {
+      "en": "afsafsgsg"
+    },
+    "useCases": {
+      "en": [
+        "gsgdsgsdfgs"
+      ]
+    },
+    "fact": {
+      "en": "sggssf"
+    },
+    "examTip": {
+      "en": "gsgsggs"
+    },
+    "equivalents": {
+      "azure": {
+        "name": "gsgsg"
+      },
+      "gcp": {
+        "name": "gsgdg"
+      }
     }
   },
   {
