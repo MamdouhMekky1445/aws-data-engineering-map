@@ -51,7 +51,8 @@
     },
     "linkedinUrl": {
       "type": "string",
-      "pattern": "^https://([a-z]{2,3}\\.)?linkedin\\.com/"
+      "pattern": "^https://([a-z]{2,3}\\.)?linkedin\\.com/",
+      "description": "Any linkedin.com link. Drafts may hold anything on LinkedIn; published items need linkedinPostUrl."
     },
     "date": {
       "type": "string",
@@ -72,6 +73,11 @@
         }
       },
       "additionalProperties": false
+    },
+    "linkedinPostUrl": {
+      "type": "string",
+      "pattern": "^https://([a-z]{2,3}\\.)?linkedin\\.com/(posts|feed/update|pulse)/\\S+$",
+      "description": "A link to one LinkedIn post or article, not to a profile."
     }
   }
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RegionSection } from '../src/components/map/RegionSection';
-import { categories, servicesIn } from '../src/lib/data';
+import { categories, progress, servicesIn } from '../src/lib/data';
 
 // Vitest runs in dev mode, so S3 and EBS come from the dev fixtures as published.
 const storage = categories.find((c) => c.id === 'storage')!;
@@ -16,7 +16,14 @@ describe('Storage region', () => {
   it('shows progress computed from the data', () => {
     setup();
     expect(screen.getByRole('heading', { name: 'Storage' })).toBeInTheDocument();
-    expect(screen.getAllByRole('progressbar')[0]).toHaveAttribute('aria-valuenow', '2');
+    // Counted from the data (real posts plus the dev samples), never hard-coded:
+    // the real data changes every time Mekky publishes.
+    const { published } = progress(servicesIn('storage'));
+    expect(published).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByRole('progressbar')[0]).toHaveAttribute(
+      'aria-valuenow',
+      String(published),
+    );
   });
 
   it('opens the first published service card by default and switches on click', async () => {

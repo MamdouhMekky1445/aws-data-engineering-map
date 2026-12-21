@@ -1,3 +1,4 @@
+import { progress, servicesIn } from '../src/lib/data';
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -74,7 +75,8 @@ describe('switching language on the page', () => {
     const user = renderPage();
     await user.click(screen.getByRole('button', { name: 'عربي' }));
     const storage = document.getElementById('storage')!;
-    const counter = within(storage).getByText('2 / 6');
+    const { published, total } = progress(servicesIn('storage'));
+    const counter = within(storage).getByText(`${published} / ${total}`);
     expect(counter.closest('bdi')).toHaveAttribute('dir', 'ltr');
   });
 });

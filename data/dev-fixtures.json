@@ -3,7 +3,7 @@
   "services": {
     "s3": {
       "status": "published",
-      "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "linkedinUrl": "https://www.linkedin.com/posts/sample-post-for-local-testing",
       "docsUrl": "https://docs.aws.amazon.com/s3/",
       "publishDate": "2026-12-01",
       "summary": {
@@ -51,7 +51,7 @@
     },
     "ebs": {
       "status": "published",
-      "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "linkedinUrl": "https://www.linkedin.com/posts/sample-post-for-local-testing",
       "docsUrl": "https://docs.aws.amazon.com/ebs/",
       "publishDate": "2026-12-08",
       "summary": {
@@ -340,7 +340,7 @@
         "es": "Texto de ejemplo para pruebas locales: el resultado real se escribe en la página de administración.",
         "ar": "نص تجريبي للاختبار المحلي: يُكتب السطر الحقيقي للنتيجة في صفحة الإدارة."
       },
-      "linkedinUrl": "https://www.linkedin.com/in/mamdouh-mekky-068052225/",
+      "linkedinUrl": "https://www.linkedin.com/posts/sample-post-for-local-testing",
       "publishDate": "2026-12-15"
     },
     {

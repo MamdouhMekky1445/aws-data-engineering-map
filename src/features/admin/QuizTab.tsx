@@ -7,7 +7,11 @@ import {
   Field,
   LangTabs,
   Panel,
+  ErrorText,
+  ProblemCount,
   SaveBar,
+  invalidGroup,
+  useProblems,
   StatusChip,
   btnDanger,
   btnPrimary,
@@ -217,11 +221,15 @@ function QuestionEditor({
     set({ flashcard: { ...card, [side]: setText(card[side], lang, value) } });
   };
 
+  const pr = useProblems(setLang);
+  const err = pr.errorFor;
+  const here = (base: string) => (lang === 'en' ? [base, `${base}.en*`] : [`${base}.${lang}*`]);
+
   async function onSave() {
     const id = q.id || `${q.serviceId}-${Date.now().toString(36)}`;
     const clean = cleanQuestion({ ...q, id });
     const verb = isNew ? 'add' : 'update';
-    const ok = await save(
+    const { ok, problems } = await save(
       'quizzes',
       (bank) => {
         const list = bank[region] ?? [];
@@ -229,7 +237,9 @@ function QuestionEditor({
         return { ...bank, [region]: next };
       },
       `quiz: ${verb} question on ${svc?.name ?? q.serviceId}`,
+      id,
     );
+    pr.show(problems);
     if (ok) {
       setQ(clean);
       onSaved(id);
@@ -237,18 +247,20 @@ function QuestionEditor({
   }
 
   async function onDelete() {
-    const ok = await save(
+    const { ok } = await save(
       'quizzes',
       (bank) => ({ ...bank, [region]: (bank[region] ?? []).filter((x) => x.id !== q.id) }),
       `quiz: delete question on ${svc?.name ?? q.serviceId}`,
+      q.id,
     );
     if (ok) onDeleted();
   }
 
   const missing = LANGS.filter((l) => !hasLang(q, l));
+  const optsErr = err(`options.${lang}`, ...(lang === 'en' ? ['options'] : []));
 
   return (
-    <Panel reveal className="flex flex-col gap-[18px]">
+    <Panel reveal innerRef={pr.ref} onInput={pr.onInput} className="flex flex-col gap-[18px]">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="min-w-0 flex-1 font-display text-[22px] font-bold">
           {isNew ? 'New question' : 'Edit question'}
@@ -256,7 +268,7 @@ function QuestionEditor({
         <StatusChip status={q.status} />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field id={`${uid}-svc`} label="Service">
+        <Field id={`${uid}-svc`} label="Service" field="serviceId" error={err('serviceId')}>
           <select
             id={`${uid}-svc`}
             value={q.serviceId}
@@ -303,7 +315,12 @@ function QuestionEditor({
 
       <LangTabs value={lang} onChange={setLang} missing={missing} />
       <div role="tabpanel" className="flex flex-col gap-4">
-        <Field id={`${uid}-q-${lang}`} label="Question">
+        <Field
+          id={`${uid}-q-${lang}`}
+          label="Question"
+          field={here('question').join(' ')}
+          error={err(...here('question'))}
+        >
           <textarea
             id={`${uid}-q-${lang}`}
             rows={2}
@@ -312,33 +329,60 @@ function QuestionEditor({
             {...langProps(lang)}
           />
         </Field>
-        <fieldset className="flex flex-col gap-2">
+        <fieldset
+          className={`flex flex-col gap-2 ${invalidGroup(optsErr)}`}
+          data-field={`options.${lang}${lang === 'en' ? ' options' : ''}`}
+        >
           <legend className={labelClass}>
             Four answers · pick the correct one (same in every language)
           </legend>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center gap-2">
-              <input
-                type="radio"
-                name={`${uid}-correct`}
-                checked={q.answerIndex === i}
-                onChange={() => set({ answerIndex: i })}
-                aria-label={`Answer ${'ABCD'[i]} is correct`}
-                className="h-5 w-5 shrink-0 accent-[#0E9F8A]"
-              />
-              <label htmlFor={`${uid}-o${i}-${lang}`} className="w-5 text-sm font-bold text-muted">
-                {'ABCD'[i]}
-              </label>
-              <input
-                id={`${uid}-o${i}-${lang}`}
-                value={options[i] ?? ''}
-                onChange={(e) => setOption(i, e.target.value)}
-                {...langProps(lang)}
-              />
-            </div>
-          ))}
+          <ErrorText id={`${uid}-opts-err`}>{optsErr}</ErrorText>
+          {[0, 1, 2, 3].map((i) => {
+            const e = err(`options.${lang}.${i}`);
+            return (
+              <div
+                key={i}
+                data-field={`options.${lang}.${i}`}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <input
+                  type="radio"
+                  name={`${uid}-correct`}
+                  checked={q.answerIndex === i}
+                  onChange={() => set({ answerIndex: i })}
+                  aria-label={`Answer ${'ABCD'[i]} is correct`}
+                  className="h-5 w-5 shrink-0 accent-[#0E9F8A]"
+                />
+                <label
+                  htmlFor={`${uid}-o${i}-${lang}`}
+                  className="w-5 text-sm font-bold text-muted"
+                >
+                  {'ABCD'[i]}
+                </label>
+                <input
+                  id={`${uid}-o${i}-${lang}`}
+                  value={options[i] ?? ''}
+                  onChange={(ev) => setOption(i, ev.target.value)}
+                  aria-invalid={e ? true : undefined}
+                  aria-describedby={e ? `${uid}-o${i}-err` : undefined}
+                  {...langProps(lang)}
+                  className={`${langProps(lang).className} min-w-0 flex-1 ${e ? 'border-[#DC2626] ring-1 ring-[#DC2626]' : ''}`}
+                />
+                {e && (
+                  <div className="basis-full ps-14">
+                    <ErrorText id={`${uid}-o${i}-err`}>{e}</ErrorText>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </fieldset>
-        <Field id={`${uid}-ex-${lang}`} label="Explanation (shown after answering)">
+        <Field
+          id={`${uid}-ex-${lang}`}
+          label="Explanation (shown after answering)"
+          field={here('explanation').join(' ')}
+          error={err(...here('explanation'))}
+        >
           <textarea
             id={`${uid}-ex-${lang}`}
             rows={2}
@@ -352,7 +396,12 @@ function QuestionEditor({
             Flashcard (optional)
           </summary>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <Field id={`${uid}-ff-${lang}`} label="Front">
+            <Field
+              id={`${uid}-ff-${lang}`}
+              label="Front"
+              field={here('flashcard.front').join(' ')}
+              error={err(...here('flashcard.front'))}
+            >
               <input
                 id={`${uid}-ff-${lang}`}
                 value={q.flashcard?.front[lang] ?? ''}
@@ -360,7 +409,12 @@ function QuestionEditor({
                 {...langProps(lang)}
               />
             </Field>
-            <Field id={`${uid}-fb-${lang}`} label="Back">
+            <Field
+              id={`${uid}-fb-${lang}`}
+              label="Back"
+              field={here('flashcard.back').join(' ')}
+              error={err(...here('flashcard.back'))}
+            >
               <input
                 id={`${uid}-fb-${lang}`}
                 value={q.flashcard?.back[lang] ?? ''}
@@ -378,6 +432,7 @@ function QuestionEditor({
         note={
           <>
             Saving commits <b>data/quizzes.json</b> to GitHub.
+            <ProblemCount count={pr.count} />
           </>
         }
       >

@@ -382,3 +382,36 @@ Each save becomes one commit with a clear message, such as `publish: Amazon S3`.
 - _What could break:_ the token expires (you set 90 days), and saves then fail with "GitHub did not accept the token". Make a new one and paste it again.
 - _What could break:_ two tabs open on the same project, each saving different fields. The retry applies each tab's whole editor, so the last save wins for that project. Fine for one person; a team would need per-field merging.
 - _With more time:_ a "what will change" preview (a diff) before each commit, and warning you when leaving a form with unsaved changes.
+
+## Stage 7 follow-up: fixes after the first real use of the admin page
+
+**What happened.** The first real publish (S3 Glacier) reached GitHub, but the automatic checks (CI) went red on the "publish" and "update" commits and green on "unpublish".
+
+**How it was investigated.** The CI log for each run (`gh api .../actions/jobs/<id>/logs`) showed five failing tests. All of them had the same hidden assumption: "nothing in the real data is published yet" (for example, `expect(progress).toEqual({ published: 2, total: 6 })`). As soon as one real service was published, the counts were 3 instead of 2. The data was fine; the tests were too rigid. Saving quickly was not the cause: each save is one complete commit, and CI checks each commit on its own.
+
+**Fixes.**
+
+- Tests now work out the expected numbers from the data, so publishing never breaks them.
+- A problem in a form now names the exact field ("Microsoft Azure: docs link must start with …"), turns that field red, writes the reason under it, switches to the right language tab and jumps to it. The red mark goes away as you type.
+- The LinkedIn field only accepts a link to one post (`/posts/`, `/feed/update/` or `/pulse/`) when publishing. Drafts may still hold any LinkedIn link.
+- A docs link typed without the service name used to be dropped silently. Now the missing name is flagged.
+- The save message no longer says the live site updates in a minute: that only becomes true in Stage 9 (deploy).
+- S3 Glacier's original content was restored in a normal new commit, so the history still shows what happened.
+
+**Check it yourself.** Open the admin page, pick a service, type `https://www.linkedin.com/in/you/` as the LinkedIn link and press Publish. The field turns red and explains why.
+
+**Quiz.**
+
+1. Why did "unpublish" pass CI when "publish" failed?
+2. Why compute expected counts from the data instead of writing the number?
+3. Why is the post-link rule only applied to published items?
+
+<details><summary>Answers</summary>
+
+1. After unpublishing, nothing real was published again, so the tests' hidden assumption was true again.
+2. The data is meant to change every time you post; a test should check the rule ("the counter matches the data"), not today's number.
+3. A draft may be half-finished. The strict rule matters only when the card goes public and visitors click the link.
+
+</details>
+
+**Senior-engineer note.** A test that breaks when the product is used normally is a broken test. When CI goes red, read the log before guessing: here the guess ("I saved too fast") was reasonable but the log told a different story in a minute.

@@ -141,9 +141,11 @@ describe('admin form helpers', () => {
       assertServices(list);
       throw new Error('should fail');
     } catch (e) {
-      expect((e as ValidationError).problems).toContain(
-        'Amazon S3: LinkedIn post URL is required.',
-      );
+      expect((e as ValidationError).problems).toContainEqual({
+        itemId: 's3',
+        field: 'linkedinUrl',
+        message: 'LinkedIn post URL is required.',
+      });
     }
   });
 
@@ -233,18 +235,76 @@ describe('admin page', () => {
       useCases: { en: ['Data lakes'] },
     });
     expect(s3.publishDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(saved.filter((s) => s.status === 'published')).toHaveLength(1);
+    const before = servicesJson.filter((s) => s.status === 'published' && s.id !== 's3').length;
+    expect(saved.filter((s) => s.status === 'published')).toHaveLength(before + 1);
   });
 
-  it('shows the problems instead of saving when something is missing', async () => {
+  it('marks the exact field in red and jumps to it, instead of saving', async () => {
     localStorage.setItem('awsmap:githubToken', JSON.stringify('good-token'));
     const user = userEvent.setup();
     render(<AdminApp />);
     await user.click(await screen.findByRole('button', { name: /^Amazon EBS\s*Storage/ }));
+    await user.type(
+      screen.getByLabelText('Microsoft Azure: docs link'),
+      'https://example.com/disks',
+    );
     await user.click(screen.getByRole('button', { name: 'Publish & unlock' }));
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('LinkedIn post URL is required');
+
+    const azure = screen.getByLabelText('Microsoft Azure: docs link');
+    await waitFor(() => expect(azure).toHaveAttribute('aria-invalid', 'true'));
+    expect(azure).toHaveAccessibleDescription(
+      'Microsoft Azure: docs link must start with https://learn.microsoft.com/ or https://azure.microsoft.com/.',
+    );
+    expect(screen.getByLabelText('LinkedIn post URL')).toHaveAccessibleDescription(
+      'LinkedIn post URL is required.',
+    );
+    // A link typed without a name is flagged, not silently dropped.
+    expect(screen.getByLabelText('Microsoft Azure: service name')).toHaveAccessibleDescription(
+      'Microsoft Azure: service name can’t be empty.',
+    );
+    expect(document.activeElement).toBe(screen.getByLabelText('LinkedIn post URL'));
+    expect(screen.getByText(/fields need fixing/)).toBeInTheDocument();
     expect(gh.calls.some((c) => c.method === 'PUT')).toBe(false);
+
+    // Typing in a field clears its red mark.
+    await user.clear(azure);
+    expect(azure).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('accepts a post link but not a profile link when publishing', async () => {
+    const base = servicesJson as unknown as Service[];
+    const withLink = (url: string) =>
+      applyServiceEdit(
+        base,
+        's3',
+        {
+          linkedinUrl: url,
+          publishDate: '2026-12-01',
+          summary: { en: 'x' },
+          useCases: { en: ['a'] },
+        },
+        'published',
+      );
+    expect(() =>
+      assertServices(withLink('https://www.linkedin.com/posts/me_s3-activity-1')),
+    ).not.toThrow();
+    try {
+      assertServices(withLink('https://www.linkedin.com/in/someone/'));
+      throw new Error('should fail');
+    } catch (e) {
+      expect((e as ValidationError).problems[0].message).toMatch(/a profile link won’t work/);
+    }
+    // A draft (still locked) may keep any LinkedIn link for now.
+    expect(() =>
+      assertServices(
+        applyServiceEdit(
+          base,
+          's3',
+          { linkedinUrl: 'https://www.linkedin.com/in/someone/' },
+          'locked',
+        ),
+      ),
+    ).not.toThrow();
   });
 
   it('adds a quiz question to the right region', async () => {

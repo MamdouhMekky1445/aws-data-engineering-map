@@ -91,7 +91,12 @@
       }
     },
     "then": {
-      "required": ["linkedinUrl", "publishDate", "summary", "useCases"]
+      "required": ["linkedinUrl", "publishDate", "summary", "useCases"],
+      "properties": {
+        "linkedinUrl": {
+          "$ref": "defs.schema.json#/definitions/linkedinPostUrl"
+        }
+      }
     }
   }
 }

@@ -19,10 +19,10 @@ describe('data files', () => {
     expect(ajv.validate(servicesSchema, servicesJson), ajv.errorsText()).toBe(true);
   });
 
-  it('has 12 regions and 86 services, all locked in the real data', () => {
+  // No test assumes what is published: the real data changes with every post.
+  it('has 12 regions and 86 services', () => {
     expect(categoriesJson).toHaveLength(12);
     expect(base).toHaveLength(86);
-    expect(base.every((s) => s.status === 'locked')).toBe(true);
   });
 
   it('gives every service a unique id and a real category', () => {
@@ -40,7 +40,11 @@ describe('data files', () => {
   it('dev fixtures produce valid published services', () => {
     const merged = applyFixtures(base, fixtures.services as Record<string, Partial<Service>>);
     expect(ajv.validate(servicesSchema, merged), ajv.errorsText()).toBe(true);
-    expect(progress(servicesIn('storage', merged))).toEqual({ published: 2, total: 6 });
+    const fixtureIds = Object.keys(fixtures.services);
+    const expected = servicesIn('storage', base).filter(
+      (s) => s.status === 'published' || fixtureIds.includes(s.id),
+    ).length;
+    expect(progress(servicesIn('storage', merged))).toEqual({ published: expected, total: 6 });
   });
 });
 

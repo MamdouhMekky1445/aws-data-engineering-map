@@ -6,16 +6,20 @@ import { cleanText, compact, missingLangs, setText, slugify, today } from './edi
 import { saveBinaryFile } from './github';
 import type { SaveFn } from './AdminApp';
 import {
+  ErrorText,
   Field,
   LangTabs,
   Panel,
+  ProblemCount,
   SaveBar,
   StatusChip,
   btnPrimary,
   btnSecondary,
   fieldClass,
   labelClass,
+  invalidGroup,
   langProps,
+  useProblems,
 } from './ui';
 
 const KINDS: [ProjectKind, string][] = [
@@ -189,6 +193,10 @@ function ProjectEditor({
   const byId = useMemo(() => new Map(services.map((s) => [s.id, s])), [services]);
   const steps = p.steps ?? [];
   const slugTaken = takenSlugs.includes(p.slug);
+  const pr = useProblems(setLang);
+  const err = pr.errorFor;
+  const here = (base: string) => (lang === 'en' ? [base, `${base}.en*`] : [`${base}.${lang}*`]);
+  const red = (e?: string) => (e ? 'border-[#DC2626] ring-1 ring-[#DC2626]' : '');
 
   const setTitleEn = (value: string) =>
     set({ title: setText(p.title, 'en', value), ...(slugTouched ? {} : { slug: slugify(value) }) });
@@ -242,14 +250,16 @@ function ProjectEditor({
     }
     const clean = cleanProject(next);
     const title = clean.title.en || p.slug;
-    const ok = await save(
+    const { ok, problems } = await save(
       'projects',
       (list) =>
         list.some((x) => x.id === id)
           ? list.map((x) => (x.id === id ? clean : x))
           : [...list, clean],
       `${verb} "${title}"`,
+      id,
     );
+    pr.show(problems);
     if (ok) {
       setP(clean);
       setFile(null);
@@ -261,7 +271,7 @@ function ProjectEditor({
   const canSave = !!p.slug && !!p.title.en.trim() && !slugTaken && !busy && !uploading;
 
   return (
-    <Panel reveal className="flex flex-col gap-[18px]">
+    <Panel reveal innerRef={pr.ref} onInput={pr.onInput} className="flex flex-col gap-[18px]">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="min-w-0 flex-1 font-display text-[22px] font-bold">
           {isNew ? 'New project' : p.title.en || 'Edit project'}
@@ -287,6 +297,8 @@ function ProjectEditor({
         <Field
           id={`${uid}-slug`}
           label="Page address"
+          field="slug"
+          error={err('slug')}
           hint={
             wasPublished
               ? 'Locked: links already shared on LinkedIn use this address.'
@@ -310,7 +322,12 @@ function ProjectEditor({
 
       <LangTabs value={lang} onChange={setLang} missing={missingLangs(textFields)} />
       <div role="tabpanel" className="flex flex-col gap-4">
-        <Field id={`${uid}-t-${lang}`} label="Title">
+        <Field
+          id={`${uid}-t-${lang}`}
+          label="Title"
+          field={here('title').join(' ')}
+          error={err(...here('title'))}
+        >
           <input
             id={`${uid}-t-${lang}`}
             value={p.title[lang] ?? ''}
@@ -322,7 +339,12 @@ function ProjectEditor({
             {...langProps(lang)}
           />
         </Field>
-        <Field id={`${uid}-s-${lang}`} label="Summary (one line)">
+        <Field
+          id={`${uid}-s-${lang}`}
+          label="Summary (one line)"
+          field={here('summary').join(' ')}
+          error={err(...here('summary'))}
+        >
           <textarea
             id={`${uid}-s-${lang}`}
             rows={2}
@@ -332,68 +354,95 @@ function ProjectEditor({
           />
         </Field>
 
-        <fieldset className="flex flex-col gap-3">
+        <fieldset
+          className={`flex flex-col gap-3 ${invalidGroup(err('steps'))}`}
+          data-field="steps"
+          data-invalid={err('steps') ? '' : undefined}
+        >
           <legend className={labelClass}>How it works · 3 to 6 steps</legend>
-          {steps.map((s, i) => (
-            <div key={i} className="flex gap-3 rounded-xl border border-line p-3">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-ink font-display font-bold text-[#5EE0C8]"
-              >
-                {i + 1}
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <label htmlFor={`${uid}-st${i}-${lang}`} className="sr-only">
-                  Step {i + 1} title
-                </label>
-                <input
-                  id={`${uid}-st${i}-${lang}`}
-                  placeholder={`Step ${i + 1} title`}
-                  value={s.title[lang] ?? ''}
-                  onChange={(e) => setStep(i, 'title', e.target.value)}
-                  {...langProps(lang)}
-                />
-                <label htmlFor={`${uid}-sb${i}-${lang}`} className="sr-only">
-                  Step {i + 1} text
-                </label>
-                <textarea
-                  id={`${uid}-sb${i}-${lang}`}
-                  rows={2}
-                  placeholder="One or two sentences"
-                  value={s.body[lang] ?? ''}
-                  onChange={(e) => setStep(i, 'body', e.target.value)}
-                  {...langProps(lang)}
-                />
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => set({ steps: move(steps, i, -1) })}
-                    disabled={i === 0}
-                    className={`${btnSecondary} min-h-9 px-3`}
-                    aria-label={`Move step ${i + 1} up`}
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => set({ steps: move(steps, i, 1) })}
-                    disabled={i === steps.length - 1}
-                    className={`${btnSecondary} min-h-9 px-3`}
-                    aria-label={`Move step ${i + 1} down`}
-                  >
-                    ↓
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => set({ steps: steps.filter((_, k) => k !== i) })}
-                    className={`${btnSecondary} min-h-9 px-3`}
-                  >
-                    Remove step
-                  </button>
+          <ErrorText id={`${uid}-steps-err`}>{err('steps')}</ErrorText>
+          {steps.map((s, i) => {
+            const te = err(
+              `steps.${i}.title.${lang}`,
+              ...(lang === 'en' ? [`steps.${i}.title`, `steps.${i}`] : []),
+            );
+            const be = err(
+              `steps.${i}.body.${lang}`,
+              ...(lang === 'en' ? [`steps.${i}.body`] : []),
+            );
+            return (
+              <div key={i} className="flex gap-3 rounded-xl border border-line p-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-ink font-display font-bold text-[#5EE0C8]"
+                >
+                  {i + 1}
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <label htmlFor={`${uid}-st${i}-${lang}`} className="sr-only">
+                    Step {i + 1} title
+                  </label>
+                  <div data-field={`steps.${i}.title.${lang} steps.${i}.title steps.${i}`}>
+                    <input
+                      id={`${uid}-st${i}-${lang}`}
+                      placeholder={`Step ${i + 1} title`}
+                      value={s.title[lang] ?? ''}
+                      onChange={(e) => setStep(i, 'title', e.target.value)}
+                      aria-invalid={te ? true : undefined}
+                      aria-describedby={te ? `${uid}-st${i}-err` : undefined}
+                      {...langProps(lang)}
+                      className={`${langProps(lang).className} ${red(te)}`}
+                    />
+                    <ErrorText id={`${uid}-st${i}-err`}>{te}</ErrorText>
+                  </div>
+                  <label htmlFor={`${uid}-sb${i}-${lang}`} className="sr-only">
+                    Step {i + 1} text
+                  </label>
+                  <div data-field={`steps.${i}.body.${lang} steps.${i}.body`}>
+                    <textarea
+                      id={`${uid}-sb${i}-${lang}`}
+                      rows={2}
+                      placeholder="One or two sentences"
+                      value={s.body[lang] ?? ''}
+                      onChange={(e) => setStep(i, 'body', e.target.value)}
+                      aria-invalid={be ? true : undefined}
+                      aria-describedby={be ? `${uid}-sb${i}-err` : undefined}
+                      {...langProps(lang)}
+                      className={`${langProps(lang).className} ${red(be)}`}
+                    />
+                    <ErrorText id={`${uid}-sb${i}-err`}>{be}</ErrorText>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => set({ steps: move(steps, i, -1) })}
+                      disabled={i === 0}
+                      className={`${btnSecondary} min-h-9 px-3`}
+                      aria-label={`Move step ${i + 1} up`}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => set({ steps: move(steps, i, 1) })}
+                      disabled={i === steps.length - 1}
+                      className={`${btnSecondary} min-h-9 px-3`}
+                      aria-label={`Move step ${i + 1} down`}
+                    >
+                      ↓
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => set({ steps: steps.filter((_, k) => k !== i) })}
+                      className={`${btnSecondary} min-h-9 px-3`}
+                    >
+                      Remove step
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
           <button
             type="button"
             disabled={steps.length >= 6}
@@ -404,7 +453,12 @@ function ProjectEditor({
           </button>
         </fieldset>
 
-        <Field id={`${uid}-r-${lang}`} label="Result / key takeaway (optional)">
+        <Field
+          id={`${uid}-r-${lang}`}
+          label="Result / key takeaway (optional)"
+          field={here('result').join(' ')}
+          error={err(...here('result'))}
+        >
           <textarea
             id={`${uid}-r-${lang}`}
             rows={2}
@@ -415,10 +469,15 @@ function ProjectEditor({
         </Field>
       </div>
 
-      <fieldset className="flex flex-col gap-3 rounded-xl border border-line p-4">
+      <fieldset
+        className={`flex flex-col gap-3 rounded-xl border border-line p-4 ${invalidGroup(err('services*'))}`}
+        data-field="services*"
+        data-invalid={err('services*') ? '' : undefined}
+      >
         <legend className="px-1 text-[13px] font-semibold text-ink-2">
           Service chain (in the order data flows)
         </legend>
+        <ErrorText id={`${uid}-chain-err`}>{err('services*')}</ErrorText>
         <ol className="flex flex-wrap items-center gap-2">
           {p.services.map((id, i) => (
             <li key={id} className="flex items-center gap-1.5">
@@ -498,7 +557,13 @@ function ProjectEditor({
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id={`${uid}-li`} label="LinkedIn post URL" hint="Required to publish.">
+        <Field
+          id={`${uid}-li`}
+          label="LinkedIn post URL"
+          hint="The link to your post (not your profile). Required to publish."
+          field="linkedinUrl"
+          error={err('linkedinUrl')}
+        >
           <input
             id={`${uid}-li`}
             type="url"
@@ -511,6 +576,8 @@ function ProjectEditor({
         <Field
           id={`${uid}-date`}
           label="Publish date"
+          field="publishDate"
+          error={err('publishDate')}
           hint="Filled with today when you publish, if empty."
         >
           <input
@@ -525,6 +592,8 @@ function ProjectEditor({
       <Field
         id={`${uid}-diagram`}
         label="Architecture diagram (PNG or SVG, max 1 MB, optional)"
+        field="diagram"
+        error={err('diagram')}
         hint={
           file
             ? `Will upload ${file.name} on save.`
@@ -552,6 +621,7 @@ function ProjectEditor({
         note={
           <>
             Saving commits <b>data/projects.json</b> (and the image, if chosen) to GitHub.
+            <ProblemCount count={pr.count} />
           </>
         }
       >

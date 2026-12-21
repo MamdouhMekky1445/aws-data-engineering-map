@@ -12,7 +12,13 @@ import {
   saveJsonFile,
   type FileVersion,
 } from './github';
-import { ValidationError, assertProjects, assertQuizzes, assertServices } from './validate';
+import {
+  ValidationError,
+  assertProjects,
+  assertQuizzes,
+  assertServices,
+  type Problem,
+} from './validate';
 import { ConnectGitHub } from './ConnectGitHub';
 import { ServicesTab } from './ServicesTab';
 import { QuizTab } from './QuizTab';
@@ -24,11 +30,18 @@ export interface Files {
   projects: FileVersion<Project[]>;
 }
 export type FileKey = keyof Files;
+export interface SaveResult {
+  ok: boolean;
+  /** Problems with the item being edited, to mark on its form. */
+  problems: Problem[];
+}
 export type SaveFn = <K extends FileKey>(
   key: K,
   change: (latest: Files[K]['data']) => Files[K]['data'],
   message: string,
-) => Promise<boolean>;
+  /** The id of the service, question or project being edited. */
+  itemId: string,
+) => Promise<SaveResult>;
 
 const PATHS: Record<FileKey, string> = {
   services: 'data/services.json',
@@ -129,8 +142,8 @@ function Dashboard({ token, onAuthFailed }: { token: string; onAuthFailed: () =>
   }, [token, onAuthFailed]);
 
   const save: SaveFn = useCallback(
-    async (key, change, message) => {
-      if (!files) return false;
+    async (key, change, message, itemId) => {
+      if (!files) return { ok: false, problems: [] };
       setBusy(true);
       setNotice(null);
       try {
@@ -143,19 +156,29 @@ function Dashboard({ token, onAuthFailed }: { token: string; onAuthFailed: () =>
         setFiles((f) => (f ? { ...f, [key]: { data: saved.data, sha: saved.sha } } : f));
         setNotice({
           tone: 'ok',
-          title: `Saved “${message}”. The live site updates in about a minute.`,
+          title: `Saved “${message}”. It is on GitHub now. The public site will update automatically once deployment is set up (Stage 9).`,
           link: saved.commitUrl,
         });
-        return true;
+        return { ok: true, problems: [] };
       } catch (e) {
-        if (e instanceof ValidationError)
-          setNotice({ tone: 'error', title: 'Please fix these first:', items: e.problems });
-        else
-          setNotice({
-            tone: 'error',
-            title: e instanceof Error ? e.message : 'Something went wrong.',
-          });
-        return false;
+        if (e instanceof ValidationError) {
+          // Problems in this form are marked on its fields. Anything else in the file
+          // (rare: e.g. a hand edit) is listed in the pop-up, since it has no field here.
+          const mine = e.problems.filter((p) => p.itemId === itemId);
+          const others = e.problems.filter((p) => p.itemId !== itemId);
+          if (others.length)
+            setNotice({
+              tone: 'error',
+              title: `Other entries in ${PATHS[key]} need fixing first:`,
+              items: others.map((p) => `${p.itemId}: ${p.message}`),
+            });
+          return { ok: false, problems: mine };
+        }
+        setNotice({
+          tone: 'error',
+          title: e instanceof Error ? e.message : 'Something went wrong.',
+        });
+        return { ok: false, problems: [] };
       } finally {
         setBusy(false);
       }

@@ -7,7 +7,9 @@ import {
   Field,
   LangTabs,
   Panel,
+  ProblemCount,
   SaveBar,
+  useProblems,
   StatusChip,
   btnPrimary,
   btnSecondary,
@@ -150,8 +152,11 @@ const pickDraft = (s: Service): Draft => ({
 });
 
 function cleanEquivalent(e: Equivalent | undefined): Equivalent | undefined {
-  if (!e?.name.trim()) return undefined;
-  return compact({ name: e.name.trim(), url: e.url?.trim() || undefined });
+  const name = e?.name.trim() ?? '';
+  const url = e?.url?.trim() || undefined;
+  // Both empty: nothing to save. A link without a name is kept so the check can flag it.
+  if (!name && !url) return undefined;
+  return compact({ name, url });
 }
 
 /** The editable part of a service, cleaned up for saving (empty fields removed). */
@@ -195,15 +200,22 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
   const isPublished = service.status === 'published';
   const id = service.id;
 
-  const commit = (status: Service['status'], verb: string) => {
+  const pr = useProblems(setLang);
+  const err = pr.errorFor;
+
+  const commit = async (status: Service['status'], verb: string) => {
     const draft = status === 'published' && !d.publishDate ? { ...d, publishDate: today() } : d;
     if (draft !== d) setD(draft);
-    return save(
+    const r = await save(
       'services',
       (list) => applyServiceEdit(list, id, draft, status),
       `${verb}: ${service.name}`,
+      id,
     );
+    pr.show(r.problems);
   };
+  // The English tab also shows problems about a whole field (e.g. "Summary is required").
+  const here = (base: string) => (lang === 'en' ? [base, `${base}.en*`] : [`${base}.${lang}*`]);
 
   const eq = (side: 'azure' | 'gcp', patch: Partial<Equivalent>) =>
     set({
@@ -214,7 +226,7 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
     });
 
   return (
-    <Panel reveal className="flex flex-col gap-[18px]">
+    <Panel reveal innerRef={pr.ref} onInput={pr.onInput} className="flex flex-col gap-[18px]">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[13px] text-muted">{catTitle.get(service.category)} · edit service</p>
@@ -227,7 +239,9 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
         <Field
           id={`${id}-li`}
           label="LinkedIn post URL"
-          hint="Required to publish. Must be a linkedin.com link."
+          hint="Required to publish. The link to your post (not your profile)."
+          field="linkedinUrl"
+          error={err('linkedinUrl')}
         >
           <input
             id={`${id}-li`}
@@ -242,6 +256,8 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
           id={`${id}-date`}
           label="Publish date"
           hint="Filled with today when you publish, if empty."
+          field="publishDate"
+          error={err('publishDate')}
         >
           <input
             id={`${id}-date`}
@@ -252,7 +268,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
           />
         </Field>
       </div>
-      <Field id={`${id}-docs`} label="AWS documentation URL (optional)">
+      <Field
+        id={`${id}-docs`}
+        label="AWS documentation URL (optional)"
+        field="docsUrl"
+        error={err('docsUrl')}
+      >
         <input
           id={`${id}-docs`}
           type="url"
@@ -269,7 +290,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
         missing={missingLangs([d.summary, d.useCases, d.fact, d.examTip])}
       />
       <div role="tabpanel" className="flex flex-col gap-4">
-        <Field id={`${id}-sum-${lang}`} label="What it is (1–2 sentences)">
+        <Field
+          id={`${id}-sum-${lang}`}
+          label="What it is (1–2 sentences)"
+          field={here('summary').join(' ')}
+          error={err(...here('summary'))}
+        >
           <textarea
             id={`${id}-sum-${lang}`}
             rows={3}
@@ -278,7 +304,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
             {...langProps(lang)}
           />
         </Field>
-        <Field id={`${id}-use-${lang}`} label="When to use it (one per line, 2–3 lines)">
+        <Field
+          id={`${id}-use-${lang}`}
+          label="When to use it (one per line, 2–3 lines)"
+          field={here('useCases').join(' ')}
+          error={err(...here('useCases'))}
+        >
           <textarea
             id={`${id}-use-${lang}`}
             rows={3}
@@ -289,7 +320,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field id={`${id}-fact-${lang}`} label="Did you know? (optional)">
+          <Field
+            id={`${id}-fact-${lang}`}
+            label="Did you know? (optional)"
+            field={here('fact').join(' ')}
+            error={err(...here('fact'))}
+          >
             <textarea
               id={`${id}-fact-${lang}`}
               rows={2}
@@ -298,7 +334,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
               {...langProps(lang)}
             />
           </Field>
-          <Field id={`${id}-tip-${lang}`} label="Exam tip (optional)">
+          <Field
+            id={`${id}-tip-${lang}`}
+            label="Exam tip (optional)"
+            field={here('examTip').join(' ')}
+            error={err(...here('examTip'))}
+          >
             <textarea
               id={`${id}-tip-${lang}`}
               rows={2}
@@ -321,7 +362,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
           ] as const
         ).map(([side, label, ph]) => (
           <div key={side} className="flex flex-col gap-2">
-            <Field id={`${id}-${side}-n`} label={`${label}: service name`}>
+            <Field
+              id={`${id}-${side}-n`}
+              label={`${label}: service name`}
+              field={`equivalents.${side}.name`}
+              error={err(`equivalents.${side}.name`)}
+            >
               <input
                 id={`${id}-${side}-n`}
                 value={d.equivalents?.[side]?.name ?? ''}
@@ -329,7 +375,12 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
                 className={fieldClass}
               />
             </Field>
-            <Field id={`${id}-${side}-u`} label={`${label}: docs link`}>
+            <Field
+              id={`${id}-${side}-u`}
+              label={`${label}: docs link`}
+              field={`equivalents.${side}.url`}
+              error={err(`equivalents.${side}.url`)}
+            >
               <input
                 id={`${id}-${side}-u`}
                 type="url"
@@ -347,7 +398,10 @@ function ServiceEditor({ service, save, busy }: { service: Service; save: SaveFn
         note={
           <>
             Saving commits <b>data/services.json</b> to GitHub.
-            {dirty && <span className="ms-1 font-semibold text-[#B45309]">Unsaved changes.</span>}
+            {dirty && !pr.count && (
+              <span className="ms-1 font-semibold text-[#B45309]">Unsaved changes.</span>
+            )}
+            <ProblemCount count={pr.count} />
           </>
         }
       >
