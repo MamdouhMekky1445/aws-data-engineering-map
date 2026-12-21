@@ -26,7 +26,7 @@
     "category": "storage",
     "name": "S3 Glacier",
     "icon": "storage",
-    "status": "published",
+    "status": "locked",
     "mapPosition": {
       "x": 30,
       "y": 72
